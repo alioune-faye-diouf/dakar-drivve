@@ -1,12 +1,38 @@
-
 # Environment variables
 .env
 .env.*
 !.env.example
 
-# Generated files
+# Dependencies
+node_modules/
 backend/node_modules/
-backend/dist/
+frontend/node_modules/
 
-# Uploaded user photos
-backend/public/uploads/
+# Build outputs
+dist/
+backend/dist/
+frontend/dist/
+build/
+coverage/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Temporary files
+.tmp/
+.temp/
+
+# Editor and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local AI coding tools
+.freebuff/
+
+# Uploaded user photos (keep other static assets in backend/public/)
+/backend/public/uploads/
