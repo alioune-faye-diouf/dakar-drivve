@@ -45,7 +45,7 @@ DAKAR DRIVE est un **portfolio de démonstration** : les données de la flotte s
 
 ## 2. Backend Render (Free)
 
-Le fichier `render.yaml` décrit le service (`dakar-drive-api`, dossier `backend`, `npm ci && npm run build`, `npm run start:prod`, health check `/health`).
+Le fichier `render.yaml` décrit le service (`dakar-drive-api`, dossier `backend`, `npm ci --include=dev && npm run build`, `npm run start:prod`, health check `/health`).
 
 Variables à renseigner dans **Render > Environment** (valeurs confidentielles saisies uniquement par le propriétaire) :
 
