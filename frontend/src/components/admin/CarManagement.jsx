@@ -59,6 +59,22 @@ const CarManagement = () => {
   const [existingPhotos, setExistingPhotos] = useState([]);
   const [saving, setSaving] = useState(false);
   const [deleteConfirm, setDeleteConfirm] = useState(null);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [availabilityFilter, setAvailabilityFilter] = useState('all');
+
+  const filteredCars = cars.filter((car) => {
+    const query = searchQuery.trim().toLowerCase();
+    const matchesQuery =
+      query === '' ||
+      [car.name, car.brand, car.model, car.fuel_type, car.transmission]
+        .filter(Boolean)
+        .some((value) => String(value).toLowerCase().includes(query));
+    const matchesAvailability =
+      availabilityFilter === 'all' ||
+      (availabilityFilter === 'available' && car.available) ||
+      (availabilityFilter === 'unavailable' && !car.available);
+    return matchesQuery && matchesAvailability;
+  });
 
   const loadInitialData = async () => {
     try {
@@ -264,13 +280,13 @@ const CarManagement = () => {
   };
 
   const inputClass =
-    'w-full bg-dark border border-border rounded-lg px-3 py-2.5 text-white focus:outline-none focus:border-gold transition placeholder-gray-600 text-sm';
-  const labelClass = 'block text-xs font-medium text-gray-400 mb-1.5 uppercase tracking-wider';
+    'w-full bg-bg border border-border rounded-lg px-3 py-2.5 text-text focus:outline-none focus:border-accent transition placeholder:text-text-muted text-sm';
+  const labelClass = 'block text-xs font-medium text-text-secondary mb-1.5 ';
 
   if (loading) {
     return (
       <div className="flex items-center justify-center py-20">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-gold"></div>
+        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-accent"></div>
       </div>
     );
   }
@@ -280,15 +296,15 @@ const CarManagement = () => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
         <div>
-          <h1 className="text-2xl font-light text-white">Gestion de la Flotte</h1>
-          <p className="text-gray-500 text-sm mt-1">
+          <h1 className="text-2xl font-light text-text">Gestion de la Flotte</h1>
+          <p className="text-text-muted text-sm mt-1">
             {cars.length} véhicule{cars.length !== 1 ? 's' : ''} enregistré
             {cars.length !== 1 ? 's' : ''} au catalogue
           </p>
         </div>
         <button
           onClick={openCreate}
-          className="flex items-center gap-2 bg-gold text-black px-5 py-2.5 rounded-lg hover:bg-gold/90 font-medium transition text-sm shadow-lg shadow-gold/10"
+          className="flex items-center gap-2 bg-accent text-black px-5 py-2.5 rounded-lg hover:bg-accent-hover font-medium transition text-sm shadow-md shadow-accent"
         >
           <Plus size={18} /> Ajouter un véhicule
         </button>
@@ -297,22 +313,22 @@ const CarManagement = () => {
       {/* Modal formulaire de création/édition */}
       {showForm && (
         <div className="fixed inset-0 bg-black/80 flex items-center justify-center z-50 p-4">
-          <div className="bg-card rounded-2xl w-full max-w-3xl border border-border max-h-[95vh] overflow-y-auto">
+          <div className="bg-surface rounded-2xl w-full max-w-3xl border border-border max-h-[95vh] overflow-y-auto">
             {/* Header modal */}
-            <div className="flex justify-between items-center p-6 border-b border-border sticky top-0 bg-card z-10">
+            <div className="flex justify-between items-center p-6 border-b border-border sticky top-0 bg-surface z-10">
               <div>
-                <h2 className="text-xl font-semibold text-white">
+                <h2 className="text-xl font-semibold text-text">
                   {editingCar ? 'Modifier le véhicule' : 'Nouveau véhicule de location'}
                 </h2>
                 {editingCar && (
-                  <p className="text-gray-500 text-xs mt-0.5">
+                  <p className="text-text-muted text-xs mt-0.5">
                     ID #{editingCar.id} • {editingCar.brand} {editingCar.model}
                   </p>
                 )}
               </div>
               <button
                 onClick={() => setShowForm(false)}
-                className="text-gray-400 hover:text-white p-2 rounded-lg hover:bg-white/5 transition"
+                className="text-text-secondary hover:text-text p-2 rounded-lg hover:bg-white/5 transition"
               >
                 <X size={20} />
               </button>
@@ -321,7 +337,7 @@ const CarManagement = () => {
             <form onSubmit={handleSubmit} className="p-6 space-y-6">
               {/* Informations générales */}
               <div>
-                <h3 className="text-sm font-semibold text-gold uppercase tracking-wider mb-4">
+                <h3 className="text-sm font-semibold text-accent  mb-4">
                   1. Identification & Marque
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -436,7 +452,7 @@ const CarManagement = () => {
 
               {/* Caractéristiques techniques */}
               <div>
-                <h3 className="text-sm font-semibold text-gold uppercase tracking-wider mb-4">
+                <h3 className="text-sm font-semibold text-accent  mb-4">
                   2. Caractéristiques techniques
                 </h3>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
@@ -496,7 +512,7 @@ const CarManagement = () => {
 
               {/* Description */}
               <div>
-                <h3 className="text-sm font-semibold text-gold uppercase tracking-wider mb-4">
+                <h3 className="text-sm font-semibold text-accent  mb-4">
                   3. Description & Expérience client
                 </h3>
                 <textarea
@@ -510,7 +526,7 @@ const CarManagement = () => {
 
               {/* Équipements */}
               <div>
-                <h3 className="text-sm font-semibold text-gold uppercase tracking-wider mb-3">
+                <h3 className="text-sm font-semibold text-accent  mb-3">
                   4. Équipements & Options de confort
                 </h3>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
@@ -519,8 +535,8 @@ const CarManagement = () => {
                       key={feature}
                       className={`flex items-center gap-2 p-2.5 rounded-lg border cursor-pointer transition ${
                         formData.features.includes(feature)
-                          ? 'border-gold bg-gold/10 text-gold'
-                          : 'border-border text-gray-400 hover:border-gray-500'
+                          ? 'border-accent bg-accent/10 text-accent'
+                          : 'border-border text-text-secondary hover:border-gray-500'
                       }`}
                     >
                       <input
@@ -532,7 +548,7 @@ const CarManagement = () => {
                       <CheckCircle2
                         size={14}
                         className={
-                          formData.features.includes(feature) ? 'text-gold' : 'text-gray-600'
+                          formData.features.includes(feature) ? 'text-accent' : 'text-text-muted'
                         }
                       />
                       <span className="text-xs">{feature}</span>
@@ -543,7 +559,7 @@ const CarManagement = () => {
 
               {/* Photos & Galerie */}
               <div>
-                <h3 className="text-sm font-semibold text-gold uppercase tracking-wider mb-3">
+                <h3 className="text-sm font-semibold text-accent  mb-3">
                   5. Galerie photos (Upload multiple)
                 </h3>
                 <PhotoUpload
@@ -554,10 +570,10 @@ const CarManagement = () => {
               </div>
 
               {/* Disponibilité */}
-              <div className="flex items-center gap-3 p-4 bg-dark rounded-lg border border-border">
+              <div className="flex items-center gap-3 p-4 bg-bg rounded-lg border border-border">
                 <div
                   className={`relative w-10 h-6 rounded-full transition cursor-pointer ${
-                    formData.available ? 'bg-gold' : 'bg-gray-600'
+                    formData.available ? 'bg-accent' : 'bg-gray-600'
                   }`}
                   onClick={() => setFormData({ ...formData, available: !formData.available })}
                 >
@@ -567,7 +583,7 @@ const CarManagement = () => {
                     }`}
                   />
                 </div>
-                <span className="text-sm text-gray-300">
+                <span className="text-sm text-text-secondary">
                   Statut :{' '}
                   {formData.available ? (
                     <span className="text-green-400 font-medium">
@@ -586,14 +602,14 @@ const CarManagement = () => {
                 <button
                   type="button"
                   onClick={() => setShowForm(false)}
-                  className="px-5 py-2.5 border border-border rounded-lg text-gray-400 hover:text-white hover:bg-white/5 transition text-sm"
+                  className="px-5 py-2.5 border border-border rounded-lg text-text-secondary hover:text-text hover:bg-white/5 transition text-sm"
                 >
                   Annuler
                 </button>
                 <button
                   type="submit"
                   disabled={saving}
-                  className="px-6 py-2.5 bg-gold text-black rounded-lg font-medium hover:bg-gold/90 disabled:opacity-50 transition flex items-center gap-2 text-sm shadow-md"
+                  className="px-6 py-2.5 bg-accent text-black rounded-lg font-medium hover:bg-accent-hover disabled:opacity-50 transition flex items-center gap-2 text-sm shadow-md"
                 >
                   {saving ? (
                     <>
@@ -615,29 +631,29 @@ const CarManagement = () => {
       {/* Modal confirmation suppression */}
       {deleteConfirm && (
         <div className="fixed inset-0 bg-black/80 flex items-center justify-center z-50 p-4">
-          <div className="bg-card rounded-2xl p-6 max-w-sm w-full border border-red-500/30">
-            <h3 className="text-lg font-semibold text-white mb-2">Confirmer la suppression</h3>
-            <p className="text-gray-400 text-sm mb-6">
+          <div className="bg-surface rounded-2xl p-6 max-w-sm w-full border border-red-500/30">
+            <h3 className="text-lg font-semibold text-text mb-2">Confirmer la suppression</h3>
+            <p className="text-text-secondary text-sm mb-6">
               Voulez-vous vraiment supprimer le véhicule{' '}
-              <strong className="text-white">
+              <strong className="text-text">
                 {deleteConfirm.brand} {deleteConfirm.model}
               </strong>{' '}
               ?
               <br />
-              <span className="text-xs text-gray-500 mt-2 block">
+              <span className="text-xs text-text-muted mt-2 block">
                 Toutes les photos associées seront également supprimées du serveur.
               </span>
             </p>
             <div className="flex gap-3">
               <button
                 onClick={() => setDeleteConfirm(null)}
-                className="flex-1 py-2.5 border border-border rounded-lg text-gray-400 hover:text-white transition text-sm"
+                className="flex-1 py-2.5 border border-border rounded-lg text-text-secondary hover:text-text transition text-sm"
               >
                 Annuler
               </button>
               <button
                 onClick={() => handleDelete(deleteConfirm.id)}
-                className="flex-1 py-2.5 bg-red-500 text-white rounded-lg font-medium hover:bg-red-600 transition text-sm"
+                className="flex-1 py-2.5 bg-red-500 text-text rounded-lg font-medium hover:bg-red-600 transition text-sm"
               >
                 Supprimer
               </button>
@@ -646,46 +662,81 @@ const CarManagement = () => {
         </div>
       )}
 
+      {/* Filtres */}
+      <div className="flex flex-col sm:flex-row gap-3 mb-6">
+        <input
+          type="search"
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+          placeholder="Rechercher un véhicule..."
+          className="flex-1 bg-bg border border-border rounded-md px-3 py-2.5 text-text placeholder:text-text-muted focus:outline-none focus:border-accent text-sm"
+        />
+        <div className="flex gap-2">
+          {[
+            { value: 'all', label: 'Tous' },
+            { value: 'available', label: 'Disponibles' },
+            { value: 'unavailable', label: 'Indisponibles' },
+          ].map((option) => (
+            <button
+              key={option.value}
+              type="button"
+              onClick={() => setAvailabilityFilter(option.value)}
+              className={`px-3 py-2 rounded-md text-xs font-medium transition ${
+                availabilityFilter === option.value
+                  ? 'bg-accent text-bg'
+                  : 'bg-surface border border-border text-text-secondary hover:text-text'
+              }`}
+            >
+              {option.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
       {/* Tableau des véhicules */}
-      <div className="bg-card rounded-xl border border-border overflow-hidden">
-        {cars.length === 0 ? (
-          <div className="text-center py-16 text-gray-500">
-            <Car size={40} className="mx-auto mb-3 text-gray-700" />
-            <p>Aucun véhicule dans la flotte pour le moment.</p>
+      <div className="bg-surface rounded-xl border border-border overflow-hidden">
+        {filteredCars.length === 0 ? (
+          <div className="text-center py-16 text-text-muted">
+            <Car size={40} className="mx-auto mb-3 text-text-muted" />
+            <p>
+              {cars.length === 0
+                ? 'Aucun véhicule dans la flotte pour le moment.'
+                : 'Aucun véhicule ne correspond aux filtres.'}
+            </p>
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left">
-              <thead className="bg-dark/50 border-b border-border">
+              <thead className="bg-bg/50 border-b border-border">
                 <tr>
-                  <th className="px-5 py-4 text-xs font-medium text-gray-400 uppercase tracking-wider">
+                  <th className="px-5 py-4 text-xs font-medium text-text-secondary ">
                     Véhicule
                   </th>
-                  <th className="px-5 py-4 text-xs font-medium text-gray-400 uppercase tracking-wider">
+                  <th className="px-5 py-4 text-xs font-medium text-text-secondary ">
                     Catégorie & Énergie
                   </th>
-                  <th className="px-5 py-4 text-xs font-medium text-gray-400 uppercase tracking-wider">
+                  <th className="px-5 py-4 text-xs font-medium text-text-secondary ">
                     Tarif journalier
                   </th>
-                  <th className="px-5 py-4 text-xs font-medium text-gray-400 uppercase tracking-wider">
+                  <th className="px-5 py-4 text-xs font-medium text-text-secondary ">
                     Galerie
                   </th>
-                  <th className="px-5 py-4 text-xs font-medium text-gray-400 uppercase tracking-wider">
+                  <th className="px-5 py-4 text-xs font-medium text-text-secondary ">
                     Statut
                   </th>
-                  <th className="px-5 py-4 text-xs font-medium text-gray-400 uppercase tracking-wider text-right">
+                  <th className="px-5 py-4 text-xs font-medium text-text-secondary  text-right">
                     Actions
                   </th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border">
-                {cars.map((car) => {
+                {filteredCars.map((car) => {
                   const photoCount = car.photos ? car.photos.length : car.image_url ? 1 : 0;
                   return (
                     <tr key={car.id} className="hover:bg-white/[0.02] transition">
                       <td className="px-5 py-4">
                         <div className="flex items-center gap-3">
-                          <div className="w-14 h-11 rounded-lg overflow-hidden bg-dark border border-border flex-shrink-0">
+                          <div className="w-14 h-11 rounded-lg overflow-hidden bg-bg border border-border flex-shrink-0">
                             {getCarPrimaryPhoto(car) ? (
                               <img
                                 src={getCarPrimaryPhoto(car)}
@@ -694,15 +745,15 @@ const CarManagement = () => {
                               />
                             ) : (
                               <div className="w-full h-full flex items-center justify-center">
-                                <Car size={18} className="text-gray-600" />
+                                <Car size={18} className="text-text-muted" />
                               </div>
                             )}
                           </div>
                           <div>
-                            <p className="font-medium text-white text-sm">
+                            <p className="font-medium text-text text-sm">
                               {car.name || `${car.brand} ${car.model}`}
                             </p>
-                            <p className="text-gray-500 text-xs">
+                            <p className="text-text-muted text-xs">
                               {car.brand} {car.model} · {car.year} • {car.transmission}
                             </p>
                           </div>
@@ -710,22 +761,22 @@ const CarManagement = () => {
                       </td>
 
                       <td className="px-5 py-4">
-                        <div className="text-sm text-gray-300">{car.fuel_type || 'Essence'}</div>
-                        <div className="text-xs text-gray-500">
+                        <div className="text-sm text-text-secondary">{car.fuel_type || 'Essence'}</div>
+                        <div className="text-xs text-text-muted">
                           {car.horsepower} ch • {car.seats || 5} places
                         </div>
                       </td>
 
                       <td className="px-5 py-4">
-                        <span className="text-white font-medium text-sm">
+                        <span className="text-text font-medium text-sm">
                           {Number(car.price_per_day).toLocaleString()} FCFA
                         </span>
-                        <span className="text-gray-500 text-xs block">par jour</span>
+                        <span className="text-text-muted text-xs block">par jour</span>
                       </td>
 
                       <td className="px-5 py-4">
-                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-dark border border-border text-gray-300">
-                          <Image size={12} className="text-gold" />
+                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-bg border border-border text-text-secondary">
+                          <Image size={12} className="text-accent" />
                           {photoCount} photo{photoCount !== 1 ? 's' : ''}
                         </span>
                       </td>
@@ -751,14 +802,14 @@ const CarManagement = () => {
                         <div className="inline-flex items-center gap-1">
                           <button
                             onClick={() => openEdit(car)}
-                            className="p-2 text-gray-400 hover:text-blue-400 hover:bg-blue-400/10 rounded-lg transition"
+                            className="p-2 text-text-secondary hover:text-blue-400 hover:bg-blue-400/10 rounded-lg transition"
                             title="Modifier ce véhicule"
                           >
                             <Edit size={16} />
                           </button>
                           <button
                             onClick={() => setDeleteConfirm(car)}
-                            className="p-2 text-gray-400 hover:text-red-400 hover:bg-red-400/10 rounded-lg transition"
+                            className="p-2 text-text-secondary hover:text-red-400 hover:bg-red-400/10 rounded-lg transition"
                             title="Supprimer ce véhicule"
                           >
                             <Trash2 size={16} />

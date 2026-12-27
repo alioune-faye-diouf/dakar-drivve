@@ -15,6 +15,7 @@ const BookingManagement = () => {
   const [bookings, setBookings] = useState([]);
   const [loading, setLoading] = useState(true);
   const [statusFilter, setStatusFilter] = useState('all');
+  const [searchQuery, setSearchQuery] = useState('');
   const [updatingId, setUpdatingId] = useState(null);
 
   const loadBookings = async () => {
@@ -66,7 +67,7 @@ const BookingManagement = () => {
       },
     };
     const c = configs[status] || {
-      bg: 'bg-gray-500/15 text-gray-400 border-gray-500/30',
+      bg: 'bg-gray-500/15 text-text-secondary border-gray-500/30',
       label: status,
     };
     return (
@@ -78,15 +79,27 @@ const BookingManagement = () => {
     );
   };
 
-  const filteredBookings =
-    statusFilter === 'all'
-      ? bookings
-      : bookings.filter((b) => b.status === statusFilter);
+  const filteredBookings = bookings
+    .filter((b) => (statusFilter === 'all' ? true : b.status === statusFilter))
+    .filter((b) => {
+      const query = searchQuery.trim().toLowerCase();
+      if (query === '') return true;
+      return [
+        b.id,
+        b.customer_name,
+        b.customer_email,
+        b.customer_phone,
+        b.car?.brand,
+        b.car?.model,
+      ]
+        .filter(Boolean)
+        .some((value) => String(value).toLowerCase().includes(query));
+    });
 
   if (loading) {
     return (
       <div className="flex items-center justify-center py-20">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-gold"></div>
+        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-accent"></div>
       </div>
     );
   }
@@ -95,23 +108,31 @@ const BookingManagement = () => {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h1 className="text-2xl font-light text-white">Gestion des Réservations</h1>
-          <p className="text-gray-500 text-sm mt-1">
+          <h1 className="text-2xl font-light text-text">Gestion des Réservations</h1>
+          <p className="text-text-muted text-sm mt-1">
             {bookings.length} demande{bookings.length !== 1 ? 's' : ''} enregistrée
             {bookings.length !== 1 ? 's' : ''}
           </p>
         </div>
 
+        <input
+          type="search"
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+          placeholder="Rechercher une réservation..."
+          className="w-full sm:w-64 bg-bg border border-border rounded-md px-3 py-2 text-text placeholder:text-text-muted focus:outline-none focus:border-accent text-sm"
+        />
+
         {/* Filtre par statut */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 flex-wrap">
           {STATUS_OPTIONS.map((opt) => (
             <button
               key={opt.value}
               onClick={() => setStatusFilter(opt.value)}
               className={`px-3 py-1.5 rounded-lg text-xs font-medium transition ${
                 statusFilter === opt.value
-                  ? 'bg-gold text-black'
-                  : 'bg-card border border-border text-gray-400 hover:text-white'
+                  ? 'bg-accent text-black'
+                  : 'bg-surface border border-border text-text-secondary hover:text-text'
               }`}
             >
               {opt.label}
@@ -120,16 +141,16 @@ const BookingManagement = () => {
         </div>
       </div>
 
-      <div className="bg-card rounded-xl border border-border overflow-hidden">
+      <div className="bg-surface rounded-xl border border-border overflow-hidden">
         {filteredBookings.length === 0 ? (
-          <div className="text-center py-16 text-gray-500">
-            <Calendar size={36} className="mx-auto mb-2 text-gray-700" />
+          <div className="text-center py-16 text-text-muted">
+            <Calendar size={36} className="mx-auto mb-2 text-text-muted" />
             <p>Aucune réservation trouvée pour ce filtre.</p>
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="bg-dark/50 border-b border-border text-xs text-gray-400 uppercase tracking-wider">
+              <thead className="bg-bg/50 border-b border-border text-xs text-text-secondary ">
                 <tr>
                   <th className="px-5 py-3.5">Réf</th>
                   <th className="px-5 py-3.5">Client</th>
@@ -143,16 +164,16 @@ const BookingManagement = () => {
               <tbody className="divide-y divide-border">
                 {filteredBookings.map((booking) => (
                   <tr key={booking.id} className="hover:bg-white/[0.02] transition">
-                    <td className="px-5 py-4 font-mono font-medium text-gold text-xs">
+                    <td className="px-5 py-4 font-mono font-medium text-accent text-xs">
                       #{booking.id}
                     </td>
 
                     <td className="px-5 py-4">
-                      <div className="font-medium text-white">{booking.customer_name}</div>
-                      <div className="flex items-center gap-1.5 text-xs text-gray-400 mt-0.5">
+                      <div className="font-medium text-text">{booking.customer_name}</div>
+                      <div className="flex items-center gap-1.5 text-xs text-text-secondary mt-0.5">
                         <Mail size={11} /> {booking.customer_email}
                       </div>
-                      <div className="flex items-center gap-1.5 text-xs text-gray-400">
+                      <div className="flex items-center gap-1.5 text-xs text-text-secondary">
                         <Phone size={11} /> {booking.customer_phone}
                       </div>
                     </td>
@@ -160,29 +181,29 @@ const BookingManagement = () => {
                     <td className="px-5 py-4">
                       {booking.car ? (
                         <div>
-                          <p className="font-medium text-white text-sm">
+                          <p className="font-medium text-text text-sm">
                             {booking.car.brand} {booking.car.model}
                           </p>
-                          <p className="text-xs text-gray-500">
+                          <p className="text-xs text-text-muted">
                             {Number(booking.car.price_per_day).toLocaleString()} FCFA/j
                           </p>
                         </div>
                       ) : (
-                        <span className="text-gray-500 italic text-xs">Véhicule non défini</span>
+                        <span className="text-text-muted italic text-xs">Véhicule non défini</span>
                       )}
                     </td>
 
                     <td className="px-5 py-4">
-                      <div className="text-xs text-gray-300">
-                        Du <strong className="text-white">{booking.start_date}</strong>
+                      <div className="text-xs text-text-secondary">
+                        Du <strong className="text-text">{booking.start_date}</strong>
                       </div>
-                      <div className="text-xs text-gray-300">
-                        au <strong className="text-white">{booking.end_date}</strong>
+                      <div className="text-xs text-text-secondary">
+                        au <strong className="text-text">{booking.end_date}</strong>
                       </div>
                     </td>
 
                     <td className="px-5 py-4">
-                      <span className="text-white font-medium">
+                      <span className="text-text font-medium">
                         {Number(booking.total_amount).toLocaleString()} FCFA
                       </span>
                     </td>
@@ -225,13 +246,13 @@ const BookingManagement = () => {
                           <button
                             disabled={updatingId === booking.id}
                             onClick={() => handleStatusChange(booking.id, 'pending')}
-                            className="px-2 py-1 text-gray-500 hover:text-gray-300 text-xs transition"
+                            className="px-2 py-1 text-text-muted hover:text-text-secondary text-xs transition"
                           >
                             Réouvrir
                           </button>
                         )}
                         {booking.status === 'completed' && (
-                          <span className="text-xs text-gray-500 flex items-center gap-1">
+                          <span className="text-xs text-text-muted flex items-center gap-1">
                             <CheckCircle2 size={12} className="text-blue-400" /> Archivée
                           </span>
                         )}

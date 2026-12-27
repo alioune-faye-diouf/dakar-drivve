@@ -45,7 +45,7 @@ const AIConcierge = () => {
       {/* Bouton flottant élégant */}
       <button
         onClick={() => setIsOpen(true)}
-        className="fixed bottom-8 right-8 z-40 bg-gold/10 backdrop-blur-sm border border-gold/30 text-gold p-4 rounded-full shadow-lg hover:bg-gold hover:text-black transition-all duration-300 group"
+        className="fixed bottom-8 right-8 z-40 bg-gold/10 backdrop-blur-sm border border-gold/30 text-accent p-4 rounded-full shadow-lg hover:bg-gold hover:text-black transition-all duration-300 group"
         aria-label="Ouvrir le concierge"
       >
         <Sparkles size={24} className="group-hover:scale-110 transition" />
@@ -59,13 +59,13 @@ const AIConcierge = () => {
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ type: 'tween', duration: 0.3 }}
-            className="fixed right-0 top-0 h-full w-full md:w-96 bg-card border-l border-border z-50 shadow-2xl flex flex-col"
+            className="fixed right-0 top-0 h-full w-full md:w-96 bg-surface border-l border-border z-50 shadow-2xl flex flex-col"
           >
             {/* Header */}
-            <div className="p-5 border-b border-border flex justify-between items-center bg-dark/50">
+            <div className="p-5 border-b border-border flex justify-between items-center bg-bg/50">
               <div className="flex items-center space-x-3">
                 <div className="w-8 h-8 bg-gold/10 rounded-full flex items-center justify-center">
-                  <Sparkles className="text-gold" size={18} />
+                  <Sparkles className="text-accent" size={18} />
                 </div>
                 <div>
                   <h3 className="font-medium text-white">Junior, votre concierge</h3>
@@ -82,7 +82,7 @@ const AIConcierge = () => {
             </div>
 
             {/* Zone des messages */}
-            <div className="flex-1 overflow-y-auto p-5 space-y-4 bg-dark/30">
+            <div className="flex-1 overflow-y-auto p-5 space-y-4 bg-bg/30">
               {chatHistory.map((msg, idx) => (
                 <div
                   key={idx}
@@ -113,7 +113,7 @@ const AIConcierge = () => {
             </div>
 
             {/* Input */}
-            <form onSubmit={handleSend} className="p-5 border-t border-border bg-dark/50">
+            <form onSubmit={handleSend} className="p-5 border-t border-border bg-bg/50">
               <div className="flex space-x-2">
                 <input
                   type="text"

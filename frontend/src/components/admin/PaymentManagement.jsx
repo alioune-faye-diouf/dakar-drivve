@@ -45,13 +45,13 @@ const PaymentManagement = () => {
         icon: XCircle,
       },
       cancelled: {
-        bg: 'bg-gray-500/15 text-gray-400 border-gray-500/30',
+        bg: 'bg-gray-500/15 text-text-secondary border-gray-500/30',
         label: 'Annulé',
         icon: AlertTriangle,
       },
     };
     const c = configs[status] || {
-      bg: 'bg-gray-500/15 text-gray-400 border-gray-500/30',
+      bg: 'bg-gray-500/15 text-text-secondary border-gray-500/30',
       label: status,
       icon: Clock,
     };
@@ -79,23 +79,23 @@ const PaymentManagement = () => {
     <div className="space-y-6">
       <div className="flex justify-between items-center">
         <div>
-          <h1 className="text-2xl font-light text-white">Gestion des Paiements</h1>
-          <p className="text-gray-500 text-sm mt-1">
+          <h1 className="text-2xl font-light text-text">Gestion des Paiements</h1>
+          <p className="text-text-muted text-sm mt-1">
             Suivi des transactions Wave et Orange Money via PayTech
           </p>
         </div>
       </div>
 
-      <div className="bg-card rounded-xl border border-border overflow-hidden">
+      <div className="bg-surface rounded-xl border border-border overflow-hidden">
         {payments.length === 0 ? (
-          <div className="text-center py-16 text-gray-500">
-            <CreditCard size={36} className="mx-auto mb-2 text-gray-700" />
+          <div className="text-center py-16 text-text-muted">
+            <CreditCard size={36} className="mx-auto mb-2 text-text-muted" />
             <p>Aucun paiement enregistré pour le moment.</p>
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="bg-dark/50 border-b border-border text-xs text-gray-400 uppercase tracking-wider">
+              <thead className="bg-bg/50 border-b border-border text-xs text-text-secondary ">
                 <tr>
                   <th className="px-5 py-3.5">ID Transaction</th>
                   <th className="px-5 py-3.5">Réservation & Véhicule</th>
@@ -109,21 +109,21 @@ const PaymentManagement = () => {
               <tbody className="divide-y divide-border">
                 {payments.map((payment) => (
                   <tr key={payment.id} className="hover:bg-white/[0.02] transition">
-                    <td className="px-5 py-4 font-mono text-gold text-xs">
+                    <td className="px-5 py-4 font-mono text-accent text-xs">
                       #{payment.id}
                       {payment.transaction_id && (
-                        <span className="block text-[10px] text-gray-500 truncate max-w-[120px]">
+                        <span className="block text-[10px] text-text-muted truncate max-w-[120px]">
                           {payment.transaction_id}
                         </span>
                       )}
                     </td>
 
                     <td className="px-5 py-4">
-                      <span className="text-xs text-gold font-medium">
+                      <span className="text-xs text-accent font-medium">
                         Réservation #{payment.bookingId}
                       </span>
                       {payment.booking?.car && (
-                        <p className="text-sm text-white font-medium">
+                        <p className="text-sm text-text font-medium">
                           {payment.booking.car.brand} {payment.booking.car.model}
                         </p>
                       )}
@@ -143,17 +143,17 @@ const PaymentManagement = () => {
                       )}
                     </td>
 
-                    <td className="px-5 py-4 font-mono text-gray-300 text-xs">
+                    <td className="px-5 py-4 font-mono text-text-secondary text-xs">
                       {payment.customer_phone}
                     </td>
 
-                    <td className="px-5 py-4 font-medium text-white">
+                    <td className="px-5 py-4 font-medium text-text">
                       {Number(payment.amount).toLocaleString()} FCFA
                     </td>
 
                     <td className="px-5 py-4">{getStatusBadge(payment.status)}</td>
 
-                    <td className="px-5 py-4 text-right text-xs text-gray-400 font-mono">
+                    <td className="px-5 py-4 text-right text-xs text-text-secondary font-mono">
                       {new Date(payment.created_at).toLocaleString('fr-FR', {
                         day: '2-digit',
                         month: 'short',

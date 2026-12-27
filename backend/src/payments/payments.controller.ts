@@ -1,4 +1,13 @@
-import { Controller, Get, Post, Body, HttpCode, HttpStatus, UseGuards } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  HttpCode,
+  HttpStatus,
+  UseGuards,
+} from '@nestjs/common';
+import { Throttle } from '@nestjs/throttler';
 import { PaymentsService } from './payments.service';
 import { InitiatePaymentDto } from './dto/initiate-payment.dto';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
@@ -7,6 +16,13 @@ import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 export class PaymentsController {
   constructor(private readonly paymentsService: PaymentsService) {}
 
+  // Configuration publique non sensible (aucune clé exposée).
+  @Get('config')
+  getConfig() {
+    return this.paymentsService.getPaymentConfig();
+  }
+
+  @Throttle({ default: { limit: 10, ttl: 60_000 } })
   @Post('initiate')
   async initiate(@Body() dto: InitiatePaymentDto) {
     const { bookingId, payment_method, customer_phone } = dto;

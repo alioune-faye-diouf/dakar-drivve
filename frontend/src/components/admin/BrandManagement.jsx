@@ -222,13 +222,13 @@ const BrandManagement = () => {
   };
 
   const inputClass =
-    'w-full bg-dark border border-border rounded-lg px-3 py-2.5 text-white focus:outline-none focus:border-gold transition placeholder-gray-600 text-sm';
-  const labelClass = 'block text-xs font-medium text-gray-400 mb-1 uppercase tracking-wider';
+    'w-full bg-bg border border-border rounded-lg px-3 py-2.5 text-text focus:outline-none focus:border-accent transition placeholder-gray-600 text-sm';
+  const labelClass = 'block text-xs font-medium text-text-secondary mb-1 ';
 
   if (loading) {
     return (
       <div className="flex items-center justify-center py-20">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-gold"></div>
+        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-accent"></div>
       </div>
     );
   }
@@ -238,21 +238,21 @@ const BrandManagement = () => {
       {/* Top Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h1 className="text-2xl font-light text-white">Catalogue Marques & Modèles</h1>
-          <p className="text-gray-500 text-sm mt-1">
+          <h1 className="text-2xl font-light text-text">Catalogue Marques & Modèles</h1>
+          <p className="text-text-muted text-sm mt-1">
             Gérez le référentiel des constructeurs et gammes de véhicules
           </p>
         </div>
         <div className="flex items-center gap-3">
           <button
             onClick={openCreateBrand}
-            className="flex items-center gap-2 bg-gold/15 text-gold border border-gold/30 hover:bg-gold/25 px-4 py-2.5 rounded-lg text-sm font-medium transition"
+            className="flex items-center gap-2 bg-accent/15 text-accent border border-accent/30 hover:bg-accent/25 px-4 py-2.5 rounded-lg text-sm font-medium transition"
           >
             <Plus size={16} /> Nouvelle Marque
           </button>
           <button
             onClick={() => openCreateModel()}
-            className="flex items-center gap-2 bg-gold text-black hover:bg-gold/90 px-4 py-2.5 rounded-lg text-sm font-medium transition"
+            className="flex items-center gap-2 bg-accent text-black hover:bg-accent-hover px-4 py-2.5 rounded-lg text-sm font-medium transition"
           >
             <Plus size={16} /> Nouveau Modèle
           </button>
@@ -263,16 +263,16 @@ const BrandManagement = () => {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Colonne Marques (5/12) */}
         <div className="lg:col-span-5 space-y-4">
-          <div className="bg-card rounded-xl border border-border p-4">
+          <div className="bg-surface rounded-xl border border-border p-4">
             <div className="flex items-center justify-between mb-4">
-              <h2 className="text-base font-semibold text-white flex items-center gap-2">
-                <Tag size={18} className="text-gold" />
+              <h2 className="text-base font-semibold text-text flex items-center gap-2">
+                <Tag size={18} className="text-accent" />
                 Marques automobiles ({brands.length})
               </h2>
               {selectedBrand && (
                 <button
                   onClick={() => setSelectedBrand(null)}
-                  className="text-xs text-gold hover:underline"
+                  className="text-xs text-accent hover:underline"
                 >
                   Voir tous les modèles
                 </button>
@@ -281,20 +281,20 @@ const BrandManagement = () => {
 
             {/* Barre de recherche marques */}
             <div className="relative mb-3">
-              <Search size={16} className="absolute left-3 top-3 text-gray-500" />
+              <Search size={16} className="absolute left-3 top-3 text-text-muted" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Rechercher une marque..."
-                className="w-full bg-dark border border-border rounded-lg pl-9 pr-3 py-2 text-sm text-white focus:outline-none focus:border-gold"
+                className="w-full bg-bg border border-border rounded-lg pl-9 pr-3 py-2 text-sm text-text focus:outline-none focus:border-accent"
               />
             </div>
 
             {/* Liste des marques */}
             <div className="space-y-2 max-h-[600px] overflow-y-auto pr-1">
               {filteredBrands.length === 0 ? (
-                <div className="text-center py-8 text-gray-500 text-sm">
+                <div className="text-center py-8 text-text-muted text-sm">
                   Aucune marque trouvée.
                 </div>
               ) : (
@@ -306,8 +306,8 @@ const BrandManagement = () => {
                       onClick={() => setSelectedBrand(isSelected ? null : brand)}
                       className={`p-3 rounded-lg border transition cursor-pointer flex items-center justify-between ${
                         isSelected
-                          ? 'border-gold bg-gold/10'
-                          : 'border-border bg-dark/40 hover:bg-white/[0.03]'
+                          ? 'border-accent bg-accent/10'
+                          : 'border-border bg-bg/40 hover:bg-white/[0.03]'
                       }`}
                     >
                       <div className="flex items-center gap-3 min-w-0">
@@ -318,19 +318,19 @@ const BrandManagement = () => {
                             className="w-8 h-8 object-contain rounded bg-white/5 p-1 flex-shrink-0"
                           />
                         ) : (
-                          <div className="w-8 h-8 rounded bg-dark border border-border flex items-center justify-center text-xs font-semibold text-gold flex-shrink-0">
+                          <div className="w-8 h-8 rounded bg-bg border border-border flex items-center justify-center text-xs font-semibold text-accent flex-shrink-0">
                             {brand.name.substring(0, 2).toUpperCase()}
                           </div>
                         )}
                         <div className="min-w-0">
-                          <p className="text-sm font-medium text-white truncate">
+                          <p className="text-sm font-medium text-text truncate">
                             {brand.name}
                           </p>
-                          <div className="flex items-center gap-2 text-xs text-gray-400 mt-0.5">
+                          <div className="flex items-center gap-2 text-xs text-text-secondary mt-0.5">
                             {brand.country && <span>{brand.country}</span>}
                             <span>• {brand.modelsCount || 0} modèle(s)</span>
                             {brand.carsCount > 0 && (
-                              <span className="text-gold">• {brand.carsCount} en flotte</span>
+                              <span className="text-accent">• {brand.carsCount} en flotte</span>
                             )}
                           </div>
                         </div>
@@ -339,14 +339,14 @@ const BrandManagement = () => {
                       <div className="flex items-center gap-1 flex-shrink-0" onClick={(e) => e.stopPropagation()}>
                         <button
                           onClick={() => openEditBrand(brand)}
-                          className="p-1.5 text-gray-400 hover:text-blue-400 rounded transition"
+                          className="p-1.5 text-text-secondary hover:text-blue-400 rounded transition"
                           title="Modifier"
                         >
                           <Edit2 size={14} />
                         </button>
                         <button
                           onClick={() => setDeleteConfirm({ type: 'brand', item: brand })}
-                          className="p-1.5 text-gray-400 hover:text-red-400 rounded transition"
+                          className="p-1.5 text-text-secondary hover:text-red-400 rounded transition"
                           title="Supprimer"
                         >
                           <Trash2 size={14} />
@@ -362,21 +362,21 @@ const BrandManagement = () => {
 
         {/* Colonne Modèles (7/12) */}
         <div className="lg:col-span-7 space-y-4">
-          <div className="bg-card rounded-xl border border-border p-4">
+          <div className="bg-surface rounded-xl border border-border p-4">
             <div className="flex items-center justify-between mb-4">
               <div>
-                <h2 className="text-base font-semibold text-white flex items-center gap-2">
-                  <Layers size={18} className="text-gold" />
+                <h2 className="text-base font-semibold text-text flex items-center gap-2">
+                  <Layers size={18} className="text-accent" />
                   {selectedBrand ? (
                     <span>
-                      Modèles <span className="text-gold">{selectedBrand.name}</span> (
+                      Modèles <span className="text-accent">{selectedBrand.name}</span> (
                       {displayedModels.length})
                     </span>
                   ) : (
                     <span>Tous les modèles du catalogue ({models.length})</span>
                   )}
                 </h2>
-                <p className="text-xs text-gray-500 mt-0.5">
+                <p className="text-xs text-text-muted mt-0.5">
                   {selectedBrand
                     ? `Modèles rattachés au constructeur ${selectedBrand.name}`
                     : 'Sélectionnez une marque à gauche pour filtrer ses modèles'}
@@ -384,7 +384,7 @@ const BrandManagement = () => {
               </div>
               <button
                 onClick={() => openCreateModel(selectedBrand?.id)}
-                className="text-xs bg-gold/15 text-gold border border-gold/30 hover:bg-gold/25 px-3 py-1.5 rounded-lg font-medium transition flex items-center gap-1"
+                className="text-xs bg-accent/15 text-accent border border-accent/30 hover:bg-accent/25 px-3 py-1.5 rounded-lg font-medium transition flex items-center gap-1"
               >
                 <Plus size={14} /> Ajouter un modèle
               </button>
@@ -393,13 +393,13 @@ const BrandManagement = () => {
             {/* Tableau des modèles */}
             <div className="overflow-x-auto">
               {displayedModels.length === 0 ? (
-                <div className="text-center py-12 text-gray-500 text-sm">
-                  <Car size={32} className="mx-auto mb-2 text-gray-700" />
+                <div className="text-center py-12 text-text-muted text-sm">
+                  <Car size={32} className="mx-auto mb-2 text-text-muted" />
                   Aucun modèle enregistré {selectedBrand ? `pour ${selectedBrand.name}` : ''}.
                 </div>
               ) : (
                 <table className="w-full text-left text-sm">
-                  <thead className="bg-dark/50 border-b border-border text-xs text-gray-400 uppercase tracking-wider">
+                  <thead className="bg-bg/50 border-b border-border text-xs text-text-secondary ">
                     <tr>
                       <th className="px-3 py-2.5">Modèle</th>
                       <th className="px-3 py-2.5">Marque</th>
@@ -412,21 +412,21 @@ const BrandManagement = () => {
                   <tbody className="divide-y divide-border">
                     {displayedModels.map((model) => (
                       <tr key={model.id} className="hover:bg-white/[0.02] transition">
-                        <td className="px-3 py-3 font-medium text-white">{model.name}</td>
-                        <td className="px-3 py-3 text-gray-300">
+                        <td className="px-3 py-3 font-medium text-text">{model.name}</td>
+                        <td className="px-3 py-3 text-text-secondary">
                           {model.brand?.name || '—'}
                         </td>
                         <td className="px-3 py-3">
-                          <span className="inline-block px-2 py-0.5 rounded text-xs bg-dark border border-border text-gray-300">
+                          <span className="inline-block px-2 py-0.5 rounded text-xs bg-bg border border-border text-text-secondary">
                             {model.category || 'Standard'}
                           </span>
                         </td>
-                        <td className="px-3 py-3 text-xs text-gray-400">
+                        <td className="px-3 py-3 text-xs text-text-secondary">
                           {model.year_start
                             ? `${model.year_start} - ${model.year_end || 'actuel'}`
                             : '—'}
                         </td>
-                        <td className="px-3 py-3 text-xs text-gray-400">
+                        <td className="px-3 py-3 text-xs text-text-secondary">
                           {model.default_transmission || 'Auto'} •{' '}
                           {model.default_fuel_type || 'Essence'}
                         </td>
@@ -434,14 +434,14 @@ const BrandManagement = () => {
                           <div className="inline-flex items-center gap-1">
                             <button
                               onClick={() => openEditModel(model)}
-                              className="p-1.5 text-gray-400 hover:text-blue-400 rounded transition"
+                              className="p-1.5 text-text-secondary hover:text-blue-400 rounded transition"
                               title="Modifier"
                             >
                               <Edit2 size={14} />
                             </button>
                             <button
                               onClick={() => setDeleteConfirm({ type: 'model', item: model })}
-                              className="p-1.5 text-gray-400 hover:text-red-400 rounded transition"
+                              className="p-1.5 text-text-secondary hover:text-red-400 rounded transition"
                               title="Supprimer"
                             >
                               <Trash2 size={14} />
@@ -461,14 +461,14 @@ const BrandManagement = () => {
       {/* Modal Marque */}
       {showBrandModal && (
         <div className="fixed inset-0 bg-black/80 flex items-center justify-center z-50 p-4">
-          <div className="bg-card rounded-2xl w-full max-w-md border border-border p-6">
+          <div className="bg-surface rounded-2xl w-full max-w-md border border-border p-6">
             <div className="flex justify-between items-center mb-5">
-              <h3 className="text-lg font-semibold text-white">
+              <h3 className="text-lg font-semibold text-text">
                 {editingBrand ? 'Modifier la marque' : 'Nouvelle marque automobile'}
               </h3>
               <button
                 onClick={() => setShowBrandModal(false)}
-                className="text-gray-400 hover:text-white"
+                className="text-text-secondary hover:text-text"
               >
                 <X size={20} />
               </button>
@@ -509,14 +509,14 @@ const BrandManagement = () => {
                 <button
                   type="button"
                   onClick={() => setShowBrandModal(false)}
-                  className="px-4 py-2 border border-border rounded-lg text-gray-400 hover:text-white text-sm"
+                  className="px-4 py-2 border border-border rounded-lg text-text-secondary hover:text-text text-sm"
                 >
                   Annuler
                 </button>
                 <button
                   type="submit"
                   disabled={saving}
-                  className="px-5 py-2 bg-gold text-black rounded-lg font-medium hover:bg-gold/90 text-sm disabled:opacity-50"
+                  className="px-5 py-2 bg-accent text-black rounded-lg font-medium hover:bg-accent-hover text-sm disabled:opacity-50"
                 >
                   {saving ? 'Enregistrement...' : editingBrand ? 'Mettre à jour' : 'Ajouter'}
                 </button>
@@ -529,14 +529,14 @@ const BrandManagement = () => {
       {/* Modal Modèle */}
       {showModelModal && (
         <div className="fixed inset-0 bg-black/80 flex items-center justify-center z-50 p-4">
-          <div className="bg-card rounded-2xl w-full max-w-lg border border-border p-6">
+          <div className="bg-surface rounded-2xl w-full max-w-lg border border-border p-6">
             <div className="flex justify-between items-center mb-5">
-              <h3 className="text-lg font-semibold text-white">
+              <h3 className="text-lg font-semibold text-text">
                 {editingModel ? 'Modifier le modèle' : 'Nouveau modèle automobile'}
               </h3>
               <button
                 onClick={() => setShowModelModal(false)}
-                className="text-gray-400 hover:text-white"
+                className="text-text-secondary hover:text-text"
               >
                 <X size={20} />
               </button>
@@ -629,14 +629,14 @@ const BrandManagement = () => {
                 <button
                   type="button"
                   onClick={() => setShowModelModal(false)}
-                  className="px-4 py-2 border border-border rounded-lg text-gray-400 hover:text-white text-sm"
+                  className="px-4 py-2 border border-border rounded-lg text-text-secondary hover:text-text text-sm"
                 >
                   Annuler
                 </button>
                 <button
                   type="submit"
                   disabled={saving}
-                  className="px-5 py-2 bg-gold text-black rounded-lg font-medium hover:bg-gold/90 text-sm disabled:opacity-50"
+                  className="px-5 py-2 bg-accent text-black rounded-lg font-medium hover:bg-accent-hover text-sm disabled:opacity-50"
                 >
                   {saving ? 'Enregistrement...' : editingModel ? 'Mettre à jour' : 'Ajouter'}
                 </button>
@@ -649,16 +649,16 @@ const BrandManagement = () => {
       {/* Modal Confirmation de Suppression Sécurisée */}
       {deleteConfirm && (
         <div className="fixed inset-0 bg-black/80 flex items-center justify-center z-50 p-4">
-          <div className="bg-card rounded-2xl p-6 max-w-sm w-full border border-red-500/30">
+          <div className="bg-surface rounded-2xl p-6 max-w-sm w-full border border-red-500/30">
             <div className="flex items-center gap-3 mb-3 text-red-400">
               <AlertCircle size={24} />
-              <h3 className="text-lg font-semibold text-white">Confirmer la suppression</h3>
+              <h3 className="text-lg font-semibold text-text">Confirmer la suppression</h3>
             </div>
-            <p className="text-gray-400 text-sm mb-6">
+            <p className="text-text-secondary text-sm mb-6">
               Voulez-vous vraiment supprimer {deleteConfirm.type === 'brand' ? 'la marque' : 'le modèle'}{' '}
-              <strong className="text-white">"{deleteConfirm.item.name}"</strong> ?
+              <strong className="text-text">"{deleteConfirm.item.name}"</strong> ?
               <br />
-              <span className="text-xs text-gray-500 mt-2 block">
+              <span className="text-xs text-text-muted mt-2 block">
                 La suppression sera automatiquement rejetée par le serveur si des modèles ou des
                 véhicules en location y sont rattachés.
               </span>
@@ -666,14 +666,14 @@ const BrandManagement = () => {
             <div className="flex gap-3">
               <button
                 onClick={() => setDeleteConfirm(null)}
-                className="flex-1 py-2.5 border border-border rounded-lg text-gray-400 hover:text-white text-sm transition"
+                className="flex-1 py-2.5 border border-border rounded-lg text-text-secondary hover:text-text text-sm transition"
               >
                 Annuler
               </button>
               <button
                 onClick={confirmDelete}
                 disabled={saving}
-                className="flex-1 py-2.5 bg-red-500 text-white rounded-lg font-medium hover:bg-red-600 text-sm transition disabled:opacity-50"
+                className="flex-1 py-2.5 bg-red-500 text-text rounded-lg font-medium hover:bg-red-600 text-sm transition disabled:opacity-50"
               >
                 {saving ? 'Suppression...' : 'Supprimer'}
               </button>

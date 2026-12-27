@@ -13,6 +13,10 @@ export class AuthService {
     private jwtService: JwtService,
   ) {}
 
+  findByEmail(email: string): Promise<Admin | null> {
+    return this.adminRepository.findOne({ where: { email } });
+  }
+
   async validateAdmin(email: string, pass: string): Promise<any> {
     const admin = await this.adminRepository.findOne({ where: { email } });
     if (admin && await bcrypt.compare(pass, admin.password)) {

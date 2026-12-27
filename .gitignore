@@ -34,5 +34,35 @@ Thumbs.db
 # Local AI coding tools
 .freebuff/
 
-# Uploaded user photos (keep other static assets in backend/public/)
-/backend/public/uploads/
+# Uploaded user photos: ignored by default (runtime uploads are ephemeral on Render).
+/backend/public/uploads/**
+!/backend/public/uploads/
+!/backend/public/uploads/cars/
+/backend/public/uploads/cars/*
+# Flotte de démonstration versionnée (9 photos originales + 9 WebP optimisés).
+!/backend/public/uploads/cars/audi-q8.jpg
+!/backend/public/uploads/cars/bmw-x5.jpg
+!/backend/public/uploads/cars/bmw-x7.jpg
+!/backend/public/uploads/cars/lexus-lx600.jpg
+!/backend/public/uploads/cars/mercedes-amg-g63.jpg
+!/backend/public/uploads/cars/mercedes-gls.jpg
+!/backend/public/uploads/cars/mercedes-s-class.jpg
+!/backend/public/uploads/cars/range-rover-velar.jpg
+!/backend/public/uploads/cars/toyota-landcruiser-300.jpg
+!/backend/public/uploads/cars/web/
+/backend/public/uploads/cars/web/*
+!/backend/public/uploads/cars/web/audi-q8.webp
+!/backend/public/uploads/cars/web/bmw-x5.webp
+!/backend/public/uploads/cars/web/bmw-x7.webp
+!/backend/public/uploads/cars/web/lexus-lx600.webp
+!/backend/public/uploads/cars/web/mercedes-amg-g63.webp
+!/backend/public/uploads/cars/web/mercedes-gls.webp
+!/backend/public/uploads/cars/web/mercedes-s-class.webp
+!/backend/public/uploads/cars/web/range-rover-velar.webp
+!/backend/public/uploads/cars/web/toyota-landcruiser-300.webp
+
+# Originaux non utilisés par le site (conservés uniquement en local)
+/frontend/public/images/hero.jpg
+
+# Captures de validation locales (preuves de test, gardées hors dépôt)
+/docs/validation/

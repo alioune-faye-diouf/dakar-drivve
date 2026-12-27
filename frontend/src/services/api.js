@@ -145,6 +145,12 @@ export const initiatePayment = async (paymentData) => {
   return response.data;
 };
 
+// Configuration publique du paiement (indique si le mode test est actif).
+export const fetchPaymentConfig = async () => {
+  const response = await api.get('/payments/config');
+  return response.data;
+};
+
 export const fetchPayments = async () => {
   const response = await adminApi.get('/payments');
   return response.data;

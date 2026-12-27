@@ -1,0 +1,112 @@
+/* ============================================================
+   DAKAR DRIVE — Design Tokens
+   Premium automotive rental identity
+   ============================================================ */
+
+:root {
+  /* ---- Colors: backgrounds ---- */
+  --color-bg: #0B0B0C;
+  --color-bg-elevated: #141416;
+  --color-surface: #1A1A1D;
+  --color-surface-elevated: #222226;
+  --color-ivory: #F5F3EF;
+
+  /* ---- Colors: text ---- */
+  --color-text: #F5F3EF;
+  --color-text-secondary: #A8A39A;
+  --color-text-muted: #6B6660;
+
+  /* ---- Colors: accents ---- */
+  --color-accent: #C9A24B;
+  --color-accent-hover: #D9B35C;
+  --color-accent-dark: #8A6F2E;
+  --color-accent-glow: rgba(201, 162, 75, 0.18);
+
+  /* ---- Colors: borders ---- */
+  --color-border: #2A2A2E;
+  --color-border-strong: #3A3A3F;
+
+  /* ---- Colors: states ---- */
+  --color-success: #4A7C59;
+  --color-error: #A84A3F;
+  --color-error-light: #F0A79C;
+  --color-warning: #B8862F;
+  --color-warning-light: #E6BC6A;
+  --color-info: #4A6B7C;
+
+  /* ---- Typography ---- */
+  --font-display: 'Playfair Display', 'Georgia', serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
+  --text-5xl: 3rem;
+  --text-6xl: 3.75rem;
+
+  --leading-tight: 1.1;
+  --leading-snug: 1.25;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.625;
+
+  --tracking-tight: -0.02em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.08em;
+  --tracking-widest: 0.18em;
+
+  /* ---- Spacing (4px base) ---- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+
+  /* ---- Radii ---- */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* ---- Shadows ---- */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.55);
+  --shadow-accent: 0 4px 16px rgba(201, 162, 75, 0.18);
+
+  /* ---- Motion ---- */
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --duration-slow: 400ms;
+}
+
+/* Reduced motion: disable non-essential animations */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-normal: 0ms;
+    --duration-slow: 0ms;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

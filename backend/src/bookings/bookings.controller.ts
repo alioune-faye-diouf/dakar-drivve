@@ -9,10 +9,12 @@ import {
   NotFoundException,
   ParseIntPipe,
 } from '@nestjs/common';
+import { Throttle } from '@nestjs/throttler';
 import { BookingsService } from './bookings.service';
 import { Booking, BookingStatus } from './booking.entity';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { IsEnum } from 'class-validator';
+import { CreateBookingDto } from './dto/create-booking.dto';
 
 class UpdateBookingStatusDto {
   @IsEnum(BookingStatus)
@@ -23,9 +25,11 @@ class UpdateBookingStatusDto {
 export class BookingsController {
   constructor(private readonly bookingsService: BookingsService) {}
 
+  // Limite les créations répétées de réservations depuis la même IP.
+  @Throttle({ default: { limit: 10, ttl: 60_000 } })
   @Post()
-  create(@Body() bookingData: Partial<Booking>): Promise<Booking> {
-    return this.bookingsService.create(bookingData);
+  create(@Body() dto: CreateBookingDto): Promise<Booking> {
+    return this.bookingsService.create(dto);
   }
 
   @UseGuards(JwtAuthGuard)

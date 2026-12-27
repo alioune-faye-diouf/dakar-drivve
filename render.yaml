@@ -1,0 +1,45 @@
+# Blueprint Render Free — backend NestJS DAKAR DRIVE + PostgreSQL Neon Free
+# Les valeurs marquées sync: false sont à saisir dans le tableau de bord Render
+# par le propriétaire du projet (elles ne sont jamais stockées dans Git).
+services:
+  - type: web
+    name: dakar-drive-api
+    runtime: node
+    plan: free
+    region: frankfurt
+    rootDir: backend
+    buildCommand: npm ci && npm run build
+    startCommand: npm run start:prod
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: DB_TYPE
+        value: postgres
+      # Chaîne de connexion PostgreSQL Neon (pooler), saisie manuellement.
+      - key: DATABASE_URL
+        sync: false
+      - key: TRUST_PROXY
+        value: "true"
+      - key: JWT_SECRET
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: FRONTEND_URL
+        sync: false
+      - key: BACKEND_URL
+        sync: false
+      - key: ALLOWED_ORIGINS
+        sync: false
+      # Paiement uniquement simulé pour la démonstration portfolio.
+      - key: PAYTECH_MODE
+        value: test
+      - key: PAYTECH_API_KEY
+        value: test-mode-not-a-real-key
+      - key: PAYTECH_SECRET_KEY
+        value: test-mode-not-a-real-key

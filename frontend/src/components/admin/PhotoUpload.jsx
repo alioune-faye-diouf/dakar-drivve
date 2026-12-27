@@ -134,15 +134,15 @@ const PhotoUpload = ({ carId, existingPhotos = [], onPhotosChange }) => {
         onClick={() => fileInputRef.current?.click()}
         className={`border-2 border-dashed rounded-xl p-6 text-center cursor-pointer transition-all ${
           dragOver
-            ? 'border-gold bg-gold/10 scale-[1.01]'
-            : 'border-border hover:border-gold/50 hover:bg-white/[0.02]'
+            ? 'border-accent bg-accent/10 scale-[1.01]'
+            : 'border-border hover:border-accent/50 hover:bg-white/[0.02]'
         }`}
       >
-        <Upload className="mx-auto mb-2 text-gold" size={28} />
-        <p className="text-white font-medium text-sm mb-1">
+        <Upload className="mx-auto mb-2 text-accent" size={28} />
+        <p className="text-text font-medium text-sm mb-1">
           Glissez-déposez vos photos ici ou cliquez pour parcourir
         </p>
-        <p className="text-gray-500 text-xs">
+        <p className="text-text-muted text-xs">
           Formats acceptés : JPEG, PNG, WebP • 5 Mo max par fichier • Jusqu'à 10 photos
         </p>
         <input
@@ -158,15 +158,15 @@ const PhotoUpload = ({ carId, existingPhotos = [], onPhotosChange }) => {
       {/* Photos enregistrées sur le serveur */}
       {photos.length > 0 && (
         <div>
-          <p className="text-xs font-medium text-gray-400 mb-2 flex items-center gap-1.5 uppercase tracking-wider">
-            <Image size={13} className="text-gold" /> Photos enregistrées ({photos.length})
+          <p className="text-xs font-medium text-text-secondary mb-2 flex items-center gap-1.5 ">
+            <Image size={13} className="text-accent" /> Photos enregistrées ({photos.length})
           </p>
           <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-3">
             {photos.map((photo) => (
               <div
                 key={photo.id}
                 className={`relative group rounded-lg overflow-hidden border aspect-square ${
-                  photo.is_primary ? 'border-gold shadow-md shadow-gold/15' : 'border-border'
+                  photo.is_primary ? 'border-accent shadow-md shadow-gold/15' : 'border-border'
                 }`}
               >
                 <img
@@ -175,7 +175,7 @@ const PhotoUpload = ({ carId, existingPhotos = [], onPhotosChange }) => {
                   className="w-full h-full object-cover"
                 />
                 {photo.is_primary && (
-                  <div className="absolute top-1 left-1 bg-gold text-black text-[10px] font-bold px-1.5 py-0.5 rounded shadow">
+                  <div className="absolute top-1 left-1 bg-accent text-black text-[10px] font-bold px-1.5 py-0.5 rounded shadow">
                     Principale
                   </div>
                 )}
@@ -187,7 +187,7 @@ const PhotoUpload = ({ carId, existingPhotos = [], onPhotosChange }) => {
                         e.stopPropagation();
                         handleSetPrimary(photo.id);
                       }}
-                      className="p-1.5 bg-gold text-black rounded-full hover:scale-110 transition shadow"
+                      className="p-1.5 bg-accent text-black rounded-full hover:scale-110 transition shadow"
                       title="Définir comme photo principale"
                     >
                       <Star size={13} />
@@ -199,7 +199,7 @@ const PhotoUpload = ({ carId, existingPhotos = [], onPhotosChange }) => {
                       e.stopPropagation();
                       removeExisting(photo.id);
                     }}
-                    className="p-1.5 bg-red-500 text-white rounded-full hover:scale-110 transition shadow"
+                    className="p-1.5 bg-red-500 text-text rounded-full hover:scale-110 transition shadow"
                     title="Supprimer cette photo"
                   >
                     <X size={13} />
@@ -214,7 +214,7 @@ const PhotoUpload = ({ carId, existingPhotos = [], onPhotosChange }) => {
       {/* Photos en attente d'enregistrement/upload */}
       {pendingFiles.length > 0 && (
         <div className="pt-2">
-          <p className="text-xs font-medium text-yellow-400 mb-2 flex items-center gap-1.5 uppercase tracking-wider">
+          <p className="text-xs font-medium text-yellow-400 mb-2 flex items-center gap-1.5 ">
             <Upload size={13} /> Photos sélectionnées en attente ({pendingFiles.length})
           </p>
           <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-3">
@@ -227,7 +227,7 @@ const PhotoUpload = ({ carId, existingPhotos = [], onPhotosChange }) => {
                 <button
                   type="button"
                   onClick={() => removePending(p.id)}
-                  className="absolute top-1 right-1 p-1 bg-red-500 text-white rounded-full opacity-90 hover:opacity-100 transition shadow"
+                  className="absolute top-1 right-1 p-1 bg-red-500 text-text rounded-full opacity-90 hover:opacity-100 transition shadow"
                   title="Retirer"
                 >
                   <X size={12} />
@@ -240,7 +240,7 @@ const PhotoUpload = ({ carId, existingPhotos = [], onPhotosChange }) => {
               type="button"
               onClick={uploadPending}
               disabled={uploading}
-              className="mt-3 w-full py-2 bg-gold/15 text-gold border border-gold/40 hover:bg-gold/25 rounded-lg text-xs font-semibold disabled:opacity-50 transition"
+              className="mt-3 w-full py-2 bg-accent/15 text-accent border border-accent/40 hover:bg-accent/25 rounded-lg text-xs font-semibold disabled:opacity-50 transition"
             >
               {uploading
                 ? 'Téléversement en cours...'

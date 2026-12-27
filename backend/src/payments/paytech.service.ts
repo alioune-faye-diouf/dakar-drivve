@@ -23,6 +23,13 @@ export class PaytechService {
   }
 
   /**
+   * Indique si le mode test PayTech est actif (aucune exposition des clés).
+   */
+  isTestModeEnabled(): boolean {
+    return this.isTestMode;
+  }
+
+  /**
    * Génère une URL de paiement PayTech pour une réservation
    */
   async initiatePayment(
@@ -34,8 +41,11 @@ export class PaytechService {
   ): Promise<string> {
     if (this.isTestMode) {
       this.logger.warn('Mode test activé - simulation de redirection PayTech');
-      // Simulation : on renvoie une URL de test
-      return `http://localhost:5173/payment/success?status=simulated&bookingId=${booking.id}`;
+      // Simulation : aucune requête vers PayTech, redirection locale explicite
+      const frontendUrl =
+        this.configService.get<string>('FRONTEND_URL') ||
+        'http://localhost:5173';
+      return `${frontendUrl}/payment/success?status=simulated&bookingId=${booking.id}`;
     }
 
     const refCommand = `CMD-${payment.id}-${booking.id}-${Date.now()}`;

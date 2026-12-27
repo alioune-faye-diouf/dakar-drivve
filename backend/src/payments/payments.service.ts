@@ -24,6 +24,13 @@ export class PaymentsService {
     private notificationsService: NotificationsService,
   ) {}
 
+  getPaymentConfig(): { provider: 'paytech'; testMode: boolean } {
+    return {
+      provider: 'paytech',
+      testMode: this.paytechService.isTestModeEnabled(),
+    };
+  }
+
   async createPayment(
     bookingId: number,
     paymentMethod: string,
@@ -32,6 +39,19 @@ export class PaymentsService {
     const booking = await this.bookingsService.findOne(bookingId);
     if (!booking) {
       throw new NotFoundException(`Réservation #${bookingId} introuvable`);
+    }
+
+    if (booking.status !== BookingStatus.PENDING) {
+      throw new BadRequestException(
+        "Cette réservation n'est plus en attente de paiement",
+      );
+    }
+
+    const existingSuccess = await this.paymentsRepository.findOne({
+      where: { bookingId, status: PaymentStatus.SUCCESS },
+    });
+    if (existingSuccess) {
+      throw new BadRequestException('Cette réservation a déjà été payée');
     }
 
     const payment = this.paymentsRepository.create({
@@ -58,6 +78,26 @@ export class PaymentsService {
     });
     if (!payment) {
       throw new NotFoundException(`Paiement #${paymentId} introuvable`);
+    }
+
+    if (payment.status === PaymentStatus.SUCCESS) {
+      throw new BadRequestException('Ce paiement est déjà réglé');
+    }
+
+    if (
+      payment.booking &&
+      payment.booking.status !== BookingStatus.PENDING
+    ) {
+      throw new BadRequestException(
+        "La réservation associée n'est plus en attente de paiement",
+      );
+    }
+
+    if (
+      payment.booking &&
+      Number(payment.amount) !== Number(payment.booking.total_amount)
+    ) {
+      throw new BadRequestException('Montant du paiement incohérent');
     }
 
     const redirectUrl = await this.paytechService.initiatePayment(

@@ -2,6 +2,7 @@ import {
   Controller, Get, Post, Body, Param, Put, Delete,
   UseGuards, ParseIntPipe, HttpCode, HttpStatus,
 } from '@nestjs/common';
+import { NotFoundException } from '@nestjs/common';
 import { CarsService } from './cars.service';
 import { Car } from './car.entity';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
@@ -23,8 +24,12 @@ export class CarsController {
   }
 
   @Get(':id')
-  findOne(@Param('id', ParseIntPipe) id: number): Promise<Car | null> {
-    return this.carsService.findOne(id);
+  async findOne(@Param('id', ParseIntPipe) id: number): Promise<Car> {
+    const car = await this.carsService.findOne(id);
+    if (!car) {
+      throw new NotFoundException(`La voiture #${id} n'existe pas`);
+    }
+    return car;
   }
 
   @UseGuards(JwtAuthGuard)

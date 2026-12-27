@@ -42,7 +42,7 @@ adminApi.interceptors.response.use(
   (error) => {
     if (error.response?.status === 401) {
       adminLogout();
-      window.location.href = '/admin';
+      window.location.href = '/admin/login';
     }
     return Promise.reject(error);
   }

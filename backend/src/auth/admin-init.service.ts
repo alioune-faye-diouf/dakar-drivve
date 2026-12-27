@@ -17,30 +17,58 @@ export class AdminInitService implements OnModuleInit {
 
     if (!email || !password) {
       this.logger.warn(
-        '⚠️  ADMIN_EMAIL ou ADMIN_PASSWORD non défini dans .env — aucun admin créé automatiquement.',
+        'ADMIN_EMAIL ou ADMIN_PASSWORD non défini — aucun admin créé automatiquement.',
+      );
+      return;
+    }
+
+    // Compatible MySQL et PostgreSQL : ne jamais recréer un compte existant
+    // (le compte migré conserve son empreinte bcrypt et son mot de passe).
+    try {
+      const existing = await this.authService.findByEmail(email);
+      if (existing) {
+        this.logger.log('Administrateur existant conservé (aucune modification).');
+        return;
+      }
+    } catch (error) {
+      this.logger.error(
+        `Vérification de l'administrateur impossible : ${this.describeError(error)}`,
       );
       return;
     }
 
     if (password.length < 12) {
       this.logger.error(
-        '❌ ADMIN_PASSWORD doit contenir au moins 12 caractères. Admin non créé.',
+        'ADMIN_PASSWORD doit contenir au moins 12 caractères. Admin non créé.',
       );
       return;
     }
 
     try {
-      const admin = await this.authService.createAdmin(email, password);
-      this.logger.log(`✅ Administrateur créé : ${admin.email}`);
+      await this.authService.createAdmin(email, password);
+      this.logger.log('Administrateur initial créé.');
     } catch (error) {
+      const code = this.errorCode(error);
       if (
-        error.message.includes('Duplicate entry') ||
-        error.code === 'ER_DUP_ENTRY'
+        code === 'ER_DUP_ENTRY' ||
+        code === '23505' ||
+        this.describeError(error).toLowerCase().includes('duplicate')
       ) {
-        this.logger.log(`ℹ️ L'administrateur ${email} existe déjà.`);
+        this.logger.log('Administrateur existant conservé (aucune modification).');
       } else {
-        this.logger.error(`❌ Erreur création admin : ${error.message}`);
+        this.logger.error(
+          `Erreur création admin : ${this.describeError(error)}`,
+        );
       }
     }
+  }
+
+  private errorCode(error: unknown): string | undefined {
+    const err = error as { code?: string; driverError?: { code?: string } };
+    return err?.driverError?.code || err?.code;
+  }
+
+  private describeError(error: unknown): string {
+    return error instanceof Error ? error.message : String(error);
   }
 }

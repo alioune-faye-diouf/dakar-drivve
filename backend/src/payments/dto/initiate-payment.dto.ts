@@ -1,15 +1,18 @@
-import { IsEnum, IsNotEmpty, IsPhoneNumber, IsNumber } from 'class-validator';
+import { IsIn, IsInt, Matches, Min } from 'class-validator';
+import { Type } from 'class-transformer';
+import { SENEGAL_PHONE_REGEX } from '../../bookings/dto/create-booking.dto';
 
 export class InitiatePaymentDto {
-  @IsNotEmpty()
-  @IsNumber()
+  @Type(() => Number)
+  @IsInt()
+  @Min(1)
   bookingId: number;
 
-  @IsNotEmpty()
-  @IsEnum(['wave', 'orange_money'])
+  @IsIn(['wave', 'orange_money'])
   payment_method: string;
 
-  @IsNotEmpty()
-  @IsPhoneNumber('SN') // Validation pour le Sénégal
+  @Matches(SENEGAL_PHONE_REGEX, {
+    message: 'Numéro de téléphone sénégalais invalide (ex: 77XXXXXXX)',
+  })
   customer_phone: string;
 }

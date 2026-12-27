@@ -7,8 +7,10 @@ import { FilesInterceptor } from '@nestjs/platform-express';
 import { diskStorage } from 'multer';
 import { extname } from 'path';
 import { v4 as uuidv4 } from 'uuid';
+import { Throttle } from '@nestjs/throttler';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { CarPhotosService } from './car-photos.service';
+import { ReorderPhotosDto } from './dto/reorder-photos.dto';
 import * as fs from 'fs';
 import * as path from 'path';
 
@@ -53,6 +55,7 @@ export class CarPhotosController {
     return this.carPhotosService.findByCar(carId);
   }
 
+  @Throttle({ default: { limit: 20, ttl: 60_000 } })
   @Post('upload')
   @UseInterceptors(
     FilesInterceptor('photos', MAX_FILES, {
@@ -79,9 +82,9 @@ export class CarPhotosController {
   @Post('reorder')
   reorder(
     @Param('carId', ParseIntPipe) carId: number,
-    @Body('orderedIds') orderedIds: number[],
+    @Body() dto: ReorderPhotosDto,
   ) {
-    return this.carPhotosService.reorder(carId, orderedIds);
+    return this.carPhotosService.reorder(carId, dto.orderedIds);
   }
 
   @Delete(':photoId')
