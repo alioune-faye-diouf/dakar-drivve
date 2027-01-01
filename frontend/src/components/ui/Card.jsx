@@ -1,9 +1,9 @@
 import React from 'react';
 
 const variants = {
-  default: 'bg-surface border border-border',
-  elevated: 'bg-surface-elevated border border-border shadow-md',
-  outline: 'bg-transparent border border-border-strong',
+  default: 'bg-bg-elevated border border-white/[0.07]',
+  elevated: 'bg-surface-elevated border border-white/[0.08] shadow-md',
+  outline: 'bg-transparent border border-white/[0.1]',
   ivory: 'bg-ivory text-bg border border-transparent',
 };
 
@@ -21,7 +21,7 @@ export const Card = React.forwardRef(function Card(
   return (
     <div
       ref={ref}
-      className={`${variants[variant] || variants.default} ${paddings[padding] || paddings.md} rounded-lg ${className}`}
+      className={`${variants[variant] || variants.default} ${paddings[padding] || paddings.md} rounded-xl ${className}`}
       {...props}
     >
       {children}

@@ -30,6 +30,17 @@ import { HealthController } from './health/health.controller';
     ServeStaticModule.forRoot({
       rootPath: join(process.cwd(), 'public'),
       serveRoot: '/',
+      serveStaticOptions: {
+        setHeaders: (res, filePath) => {
+          const normalized = filePath.replace(/\\/g, '/');
+          if (normalized.includes('/uploads/cars/web/')) {
+            // Variantes WebP optimisées : immuables (noms stables, contenu figé).
+            res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+          } else if (normalized.includes('/uploads/')) {
+            res.setHeader('Cache-Control', 'public, max-age=86400');
+          }
+        },
+      },
     }),
     TypeOrmModule.forRootAsync({
       imports: [ConfigModule],

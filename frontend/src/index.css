@@ -22,6 +22,10 @@
     outline: 2px solid var(--color-accent);
     outline-offset: 2px;
   }
+  ::selection {
+    background: rgba(201, 162, 75, 0.28);
+    color: var(--color-ivory);
+  }
 }
 
 /* Reveal helper (kept for legacy sections) */
@@ -34,4 +38,110 @@
 .reveal.active {
   opacity: 1;
   transform: translateY(0);
+}
+
+/* Intro éditoriale du hero (CSS pur, sans dépendance JavaScript) */
+@keyframes dd-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.dd-rise {
+  animation: dd-rise 700ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+/* Apparition progressive des cartes de la flotte */
+@keyframes dd-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.dd-card-in {
+  animation: dd-card-in 500ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+/* Squelette de chargement */
+@keyframes dd-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+.dd-skeleton {
+  background-color: #1c1c20;
+  background-image: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.05) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  background-size: 200% 100%;
+  animation: dd-shimmer 1.6s linear infinite;
+}
+
+/* Fondu de la vidéo du hero une fois prête */
+@keyframes dd-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.dd-hero-video {
+  animation: dd-fade-in 900ms ease-out both;
+}
+
+/* Ouverture du panneau concierge */
+@keyframes dd-drawer-in {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+.dd-drawer-in {
+  animation: dd-drawer-in 260ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+/* Repère de défilement du hero */
+@keyframes dd-scroll-line {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(200%);
+  }
+}
+.dd-scroll-line {
+  animation: dd-scroll-line 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dd-rise,
+  .dd-card-in,
+  .dd-hero-video,
+  .dd-drawer-in,
+  .dd-scroll-line,
+  .dd-skeleton {
+    animation: none !important;
+  }
+  .dd-skeleton {
+    background-image: none;
+  }
 }

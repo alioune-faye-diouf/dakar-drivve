@@ -11,6 +11,7 @@ import {
   X,
   ChevronRight,
 } from 'lucide-react';
+import BrandLogo from '../components/BrandLogo';
 import AdminOverview from '../components/admin/AdminOverview';
 import CarManagement from '../components/admin/CarManagement';
 import BookingManagement from '../components/admin/BookingManagement';
@@ -61,10 +62,12 @@ const AdminDashboard = () => {
   const SidebarContent = () => (
     <>
       <div className="flex items-center justify-between px-5 py-5 border-b border-border">
-        <Link to="/admin/dashboard" className="flex items-center gap-2">
-          <span className="font-display text-lg text-text tracking-wide">
-            DAKAR <span className="text-accent">DRIVE</span>
-          </span>
+        <Link
+          to="/admin/dashboard"
+          className="inline-flex items-center rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+          aria-label="DAKAR DRIVE — Tableau de bord"
+        >
+          <BrandLogo size={28} />
         </Link>
         <button
           type="button"
@@ -116,7 +119,7 @@ const AdminDashboard = () => {
   return (
     <div className="min-h-screen bg-bg text-text flex">
       {/* Sidebar desktop */}
-      <aside className="hidden lg:flex lg:flex-col w-64 shrink-0 border-r border-border bg-bg-elevated">
+      <aside className="hidden w-64 shrink-0 flex-col border-r border-white/[0.07] bg-bg-elevated lg:flex">
         <SidebarContent />
       </aside>
 
@@ -129,7 +132,7 @@ const AdminDashboard = () => {
             aria-label="Fermer le menu"
             onClick={() => setMobileOpen(false)}
           />
-          <aside className="relative w-72 max-w-[85vw] h-full bg-bg-elevated border-r border-border flex flex-col">
+          <aside className="relative flex h-full w-72 max-w-[85vw] flex-col border-r border-white/[0.07] bg-bg-elevated">
             <SidebarContent />
           </aside>
         </div>
@@ -137,7 +140,7 @@ const AdminDashboard = () => {
 
       {/* Main */}
       <div className="flex-1 min-w-0 flex flex-col">
-        <header className="sticky top-0 z-30 bg-bg/80 backdrop-blur border-b border-border">
+        <header className="sticky top-0 z-30 border-b border-white/[0.07] bg-bg/85 backdrop-blur">
           <div className="flex items-center justify-between gap-4 px-4 sm:px-6 lg:px-8 py-4">
             <div className="flex items-center gap-3 min-w-0">
               <button

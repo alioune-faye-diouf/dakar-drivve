@@ -35,3 +35,18 @@
   for = "/uploads/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+# Manifest PWA servi avec le bon type MIME.
+[[headers]]
+  for = "/site.webmanifest"
+  [headers.values]
+    Content-Type = "application/manifest+json; charset=utf-8"
+    Cache-Control = "public, max-age=3600"
+
+# Service worker : jamais mis en cache durablement.
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Content-Type = "application/javascript; charset=utf-8"
+    Cache-Control = "public, max-age=0, must-revalidate"
+    Service-Worker-Allowed = "/"

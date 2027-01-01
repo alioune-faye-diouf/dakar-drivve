@@ -1,37 +1,35 @@
 // Footer.jsx
 import { Link } from 'react-router-dom';
 import { Container } from './ui';
-import CarMark from './CarMark';
+import BrandLogo from './BrandLogo';
 
 const Footer = () => {
   return (
-    <footer className="border-t border-border bg-bg pb-8 pt-16">
+    <footer className="border-t border-white/[0.06] bg-bg pb-8 pt-16">
       <Container>
-        <div className="mb-12 grid grid-cols-1 gap-10 md:grid-cols-3">
-          <div>
+        <div className="mb-12 grid grid-cols-1 gap-10 md:grid-cols-12">
+          <div className="md:col-span-5">
             <Link
               to="/"
-              className="inline-flex items-center gap-2 rounded-sm text-xl tracking-wider focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+              className="inline-flex items-center rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
               aria-label="DAKAR DRIVE — Retour à l'accueil"
             >
-              <CarMark className="shrink-0 text-accent" size={30} />
-              <span className="font-light text-ivory">DAKAR</span>
-              <span className="font-medium text-accent">DRIVE</span>
+              <BrandLogo size={32} />
             </Link>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-ivory/60">
-              Location automobile premium à Dakar. Flotte sélectionnée, service attentif,
-              réservation simple.
+            <p className="mt-5 max-w-sm text-sm leading-relaxed text-text-secondary">
+              Location automobile premium à Dakar. Une flotte sélectionnée,
+              une réservation simple et un paiement simulé pour la démonstration.
             </p>
-            <p className="mt-2 text-xs italic text-text-secondary">
-              Site de démonstration portfolio — données fictives.
+            <p className="mt-3 text-xs text-text-muted">
+              Site de démonstration portfolio — données, tarifs et coordonnées fictifs.
             </p>
           </div>
 
-          <div>
-            <h2 className="mb-4 text-sm uppercase tracking-widest text-ivory/50">
+          <div className="md:col-span-3">
+            <h2 className="mb-4 text-xs font-medium uppercase tracking-[0.18em] text-text-muted">
               Navigation
             </h2>
-            <ul className="space-y-2 text-sm">
+            <ul className="space-y-3 text-sm">
               <li>
                 <Link to="/" className="text-ivory/70 transition-colors hover:text-accent">
                   Accueil
@@ -43,10 +41,7 @@ const Footer = () => {
                 </Link>
               </li>
               <li>
-                <Link
-                  to="/reservation"
-                  className="text-ivory/70 transition-colors hover:text-accent"
-                >
+                <Link to="/reservation" className="text-ivory/70 transition-colors hover:text-accent">
                   Réservation
                 </Link>
               </li>
@@ -58,21 +53,24 @@ const Footer = () => {
             </ul>
           </div>
 
-          <div>
-            <h2 className="mb-4 text-sm uppercase tracking-widest text-ivory/50">
+          <div className="md:col-span-4">
+            <h2 className="mb-4 text-xs font-medium uppercase tracking-[0.18em] text-text-muted">
               Localisation
             </h2>
             <p className="text-sm leading-relaxed text-ivory/70">
               Dakar, Sénégal.
               <br />
-              Emplacement de démonstration.
+              Emplacement de démonstration — aucune agence commerciale réelle.
+            </p>
+            <p className="mt-4 text-xs leading-relaxed text-text-muted">
+              Application web installable sur iPhone, Android et ordinateur.
             </p>
           </div>
         </div>
 
-        <div className="flex flex-col items-center justify-between gap-4 border-t border-border pt-6 text-xs text-ivory/40 sm:flex-row">
+        <div className="flex flex-col items-center justify-between gap-3 border-t border-white/[0.06] pt-6 text-xs text-text-muted sm:flex-row">
           <span>© {new Date().getFullYear()} DAKAR DRIVE. Tous droits réservés.</span>
-          <span>Propulsé par React, Vite et Tailwind CSS.</span>
+          <span>React · Vite · NestJS · PostgreSQL</span>
         </div>
       </Container>
     </footer>

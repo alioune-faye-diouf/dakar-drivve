@@ -12,13 +12,17 @@ describe('BookingsService', () => {
   let carsService: jest.Mocked<CarsService>;
   let dataSource: { transaction: jest.Mock };
 
+  // Dates relatives à aujourd'hui : le test reste valide quelle que soit la date.
+  const dayFromNow = (days: number) =>
+    new Date(Date.now() + days * 86400000).toISOString().split('T')[0];
+
   const baseDto: CreateBookingDto = {
     car_id: 1,
     customer_name: 'Test Client',
     customer_email: 'test@example.com',
     customer_phone: '771234567',
-    start_date: '2026-12-27',
-    end_date: '2026-12-29',
+    start_date: dayFromNow(10),
+    end_date: dayFromNow(12),
   };
 
   const car = {
@@ -76,7 +80,7 @@ describe('BookingsService', () => {
 
   it('should reject when end date is not after start date', async () => {
     carsService.findOne.mockResolvedValue(car as any);
-    const dto = { ...baseDto, end_date: '2026-12-27' };
+    const dto = { ...baseDto, end_date: baseDto.start_date };
     await expect(service.create(dto)).rejects.toThrow();
   });
 

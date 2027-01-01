@@ -1,7 +1,6 @@
-// AIConcierge.jsx
+// AIConcierge.jsx — concierge de démonstration (sans dépendance d'animation externe)
 import { useState } from 'react';
-import { MessageCircle, Sparkles, X, Send } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { Sparkles, X, Send } from 'lucide-react';
 import { sendChatMessage } from '../services/api';
 import toast from 'react-hot-toast';
 
@@ -29,7 +28,7 @@ const AIConcierge = () => {
     try {
       const reply = await sendChatMessage(userMessage);
       setChatHistory((prev) => [...prev, { role: 'assistant', content: reply }]);
-    } catch (error) {
+    } catch {
       toast.error('Erreur de communication avec le concierge');
       setChatHistory((prev) => [
         ...prev,
@@ -42,102 +41,98 @@ const AIConcierge = () => {
 
   return (
     <>
-      {/* Bouton flottant élégant */}
+      {/* Bouton flottant */}
       <button
+        type="button"
         onClick={() => setIsOpen(true)}
-        className="fixed bottom-8 right-8 z-40 bg-gold/10 backdrop-blur-sm border border-gold/30 text-accent p-4 rounded-full shadow-lg hover:bg-gold hover:text-black transition-all duration-300 group"
+        className="fixed bottom-6 right-6 z-40 inline-flex h-12 w-12 items-center justify-center rounded-full border border-accent/40 bg-bg-elevated text-accent shadow-lg transition-colors duration-200 hover:bg-accent hover:text-bg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         aria-label="Ouvrir le concierge"
       >
-        <Sparkles size={24} className="group-hover:scale-110 transition" />
+        <Sparkles size={20} aria-hidden="true" />
       </button>
 
-      {/* Drawer de chat */}
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ x: '100%' }}
-            animate={{ x: 0 }}
-            exit={{ x: '100%' }}
-            transition={{ type: 'tween', duration: 0.3 }}
-            className="fixed right-0 top-0 h-full w-full md:w-96 bg-surface border-l border-border z-50 shadow-2xl flex flex-col"
-          >
-            {/* Header */}
-            <div className="p-5 border-b border-border flex justify-between items-center bg-bg/50">
-              <div className="flex items-center space-x-3">
-                <div className="w-8 h-8 bg-gold/10 rounded-full flex items-center justify-center">
-                  <Sparkles className="text-accent" size={18} />
-                </div>
-                <div>
-                  <h3 className="font-medium text-white">Junior, votre concierge</h3>
-                  <p className="text-xs text-gray-400">Disponible 24h/24</p>
+      {/* Panneau de chat */}
+      {isOpen && (
+        <div
+          className="dd-drawer-in fixed right-0 top-0 z-50 flex h-full w-full flex-col border-l border-white/[0.08] bg-surface shadow-2xl md:w-96"
+          role="dialog"
+          aria-label="Concierge DAKAR DRIVE"
+        >
+          <div className="flex items-center justify-between border-b border-white/[0.07] bg-bg/50 p-5">
+            <div className="flex items-center gap-3">
+              <div className="flex h-9 w-9 items-center justify-center rounded-full border border-accent/25 bg-accent/10">
+                <Sparkles className="text-accent" size={17} aria-hidden="true" />
+              </div>
+              <div>
+                <h3 className="font-display text-base text-ivory">Junior, votre concierge</h3>
+                <p className="text-xs text-text-muted">Concierge de démonstration</p>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => setIsOpen(false)}
+              className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-text-secondary transition-colors hover:bg-white/5 hover:text-ivory focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              aria-label="Fermer le concierge"
+            >
+              <X size={20} aria-hidden="true" />
+            </button>
+          </div>
+
+          <div className="flex-1 space-y-4 overflow-y-auto bg-bg/30 p-5">
+            {chatHistory.map((msg, idx) => (
+              <div
+                key={idx}
+                className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
+              >
+                <div
+                  className={`max-w-[85%] rounded-2xl p-3 ${
+                    msg.role === 'user'
+                      ? 'rounded-tr-none bg-accent text-bg'
+                      : 'rounded-tl-none border border-white/[0.07] bg-bg-elevated text-ivory'
+                  }`}
+                >
+                  <p className="text-sm leading-relaxed">{msg.content}</p>
                 </div>
               </div>
+            ))}
+            {isLoading && (
+              <div className="flex justify-start">
+                <div className="rounded-2xl rounded-tl-none border border-white/[0.07] bg-bg-elevated p-3">
+                  <div className="flex space-x-1" aria-label="Réponse en cours">
+                    <span className="h-2 w-2 rounded-full bg-text-muted" />
+                    <span className="h-2 w-2 rounded-full bg-text-muted" />
+                    <span className="h-2 w-2 rounded-full bg-text-muted" />
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+
+          <form onSubmit={handleSend} className="border-t border-white/[0.07] bg-bg/50 p-5">
+            <div className="flex gap-2">
+              <input
+                type="text"
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+                placeholder="Posez votre question..."
+                aria-label="Votre message"
+                className="flex-1 rounded-full border border-white/10 bg-bg px-5 py-3 text-sm text-ivory placeholder:text-text-muted focus:border-accent focus:outline-none"
+              />
               <button
-                onClick={() => setIsOpen(false)}
-                className="p-2 hover:bg-white/5 rounded-full transition"
-                aria-label="Fermer"
+                type="submit"
+                disabled={isLoading}
+                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-accent text-bg transition-colors hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                aria-label="Envoyer"
               >
-                <X size={20} />
+                <Send size={17} aria-hidden="true" />
               </button>
             </div>
-
-            {/* Zone des messages */}
-            <div className="flex-1 overflow-y-auto p-5 space-y-4 bg-bg/30">
-              {chatHistory.map((msg, idx) => (
-                <div
-                  key={idx}
-                  className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
-                >
-                  <div
-                    className={`max-w-[85%] p-3 rounded-2xl ${
-                      msg.role === 'user'
-                        ? 'bg-gold text-black rounded-tr-none'
-                        : 'bg-gray-800/80 text-white rounded-tl-none border border-white/5'
-                    }`}
-                  >
-                    <p className="text-sm leading-relaxed">{msg.content}</p>
-                  </div>
-                </div>
-              ))}
-              {isLoading && (
-                <div className="flex justify-start">
-                  <div className="bg-gray-800/80 p-3 rounded-2xl rounded-tl-none border border-white/5">
-                    <div className="flex space-x-1">
-                      <span className="w-2 h-2 bg-gray-400 rounded-full animate-bounce"></span>
-                      <span className="w-2 h-2 bg-gray-400 rounded-full animate-bounce [animation-delay:0.15s]"></span>
-                      <span className="w-2 h-2 bg-gray-400 rounded-full animate-bounce [animation-delay:0.3s]"></span>
-                    </div>
-                  </div>
-                </div>
-              )}
-            </div>
-
-            {/* Input */}
-            <form onSubmit={handleSend} className="p-5 border-t border-border bg-bg/50">
-              <div className="flex space-x-2">
-                <input
-                  type="text"
-                  value={message}
-                  onChange={(e) => setMessage(e.target.value)}
-                  placeholder="Posez votre question..."
-                  className="flex-1 bg-black/30 border border-border rounded-full px-5 py-3 text-sm focus:outline-none focus:border-gold transition placeholder-gray-500"
-                />
-                <button
-                  type="submit"
-                  disabled={isLoading}
-                  className="bg-gold hover:bg-gold/90 text-black p-3 rounded-full transition disabled:opacity-50 disabled:cursor-not-allowed"
-                  aria-label="Envoyer"
-                >
-                  <Send size={18} />
-                </button>
-              </div>
-              <p className="text-[10px] text-gray-500 text-center mt-3">
-                Propulsé par Gemini AI · Réponses instantanées
-              </p>
-            </form>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            <p className="mt-3 text-center text-[11px] text-text-muted">
+              Concierge IA de démonstration
+            </p>
+          </form>
+        </div>
+      )}
     </>
   );
 };

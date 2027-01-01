@@ -1,109 +1,145 @@
-// Hero.jsx
-import { motion, useReducedMotion } from 'framer-motion';
+// Hero.jsx — première impression éditoriale, vidéo différée après le premier rendu
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Play } from 'lucide-react';
+import { ArrowRight, ArrowDown } from 'lucide-react';
+
+const scrollToFleet = () => {
+  const element = document.getElementById('fleet');
+  if (!element) return;
+  const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  element.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+};
+
+const shouldLoadVideo = () => {
+  if (typeof window === 'undefined') return false;
+  if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return false;
+  if (window.matchMedia?.('(max-width: 767px)').matches) return false;
+  const connection = navigator.connection;
+  if (connection && (connection.saveData || /(^|-)2g$/.test(connection.effectiveType || ''))) {
+    return false;
+  }
+  return true;
+};
 
 const Hero = () => {
-  const reduceMotion = useReducedMotion();
+  const [videoReady, setVideoReady] = useState(false);
+
+  // Le poster s'affiche immédiatement. La vidéo (3,6 Mo) ne démarre qu'après
+  // le premier rendu, uniquement sur grand écran avec une connexion correcte.
+  useEffect(() => {
+    if (!shouldLoadVideo()) return undefined;
+    let idleId;
+    let timerId;
+    const start = () => setVideoReady(true);
+    if ('requestIdleCallback' in window) {
+      idleId = window.requestIdleCallback(start, { timeout: 2500 });
+    } else {
+      timerId = window.setTimeout(start, 1400);
+    }
+    return () => {
+      if (idleId && 'cancelIdleCallback' in window) window.cancelIdleCallback(idleId);
+      if (timerId) window.clearTimeout(timerId);
+    };
+  }, []);
 
   return (
-    <section className="relative h-screen min-h-[640px] flex items-center justify-center overflow-hidden bg-bg">
-      {/* Média */}
-      {!reduceMotion ? (
-        <video
-          autoPlay
-          loop
-          muted
-          playsInline
-          poster="/images/hero-poster.jpg"
-          preload="metadata"
-          disablePictureInPicture
-          aria-hidden="true"
-          tabIndex={-1}
-          className="absolute inset-0 h-full w-full object-cover"
-        >
-          <source src="/videos/hero-optimized.mp4" type="video/mp4" />
-        </video>
-      ) : (
+    <section className="relative flex min-h-[100svh] items-center overflow-hidden bg-bg">
+      {/* Média de fond */}
+      <div className="absolute inset-0">
         <img
           src="/images/hero-poster.jpg"
           alt=""
           aria-hidden="true"
-          width="1920"
-          height="1080"
+          width="1600"
+          height="1150"
           fetchPriority="high"
-          className="absolute inset-0 h-full w-full object-cover"
+          className="h-full w-full object-cover"
         />
-      )}
-
-      {/* Overlay */}
-      <div className="absolute inset-0 bg-gradient-to-b from-bg/70 via-bg/40 to-bg/85" />
-
-      <div className="relative z-10 w-full">
-        <div className="container mx-auto px-6 lg:px-12">
-          <motion.div
-            initial={reduceMotion ? false : { opacity: 0, y: 32 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-            className="max-w-3xl"
+        {videoReady && (
+          <video
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="none"
+            disablePictureInPicture
+            aria-hidden="true"
+            tabIndex={-1}
+            className="dd-hero-video absolute inset-0 h-full w-full object-cover"
           >
-            <p className="text-accent text-xs md:text-sm tracking-widest uppercase mb-6">
+            <source src="/videos/hero-optimized.mp4" type="video/mp4" />
+          </video>
+        )}
+        <div className="absolute inset-0 bg-gradient-to-b from-bg/75 via-bg/45 to-bg/95" />
+        <div className="absolute inset-0 bg-gradient-to-r from-bg/85 via-bg/25 to-transparent" />
+      </div>
+
+      <div className="relative z-10 w-full pb-24 pt-32">
+        <div className="container mx-auto px-6 lg:px-12">
+          <div className="max-w-3xl">
+            <p className="dd-rise flex items-center gap-3 text-xs font-medium uppercase tracking-[0.24em] text-accent">
+              <span className="h-px w-10 bg-accent/70" aria-hidden="true" />
               Location automobile premium · Dakar
             </p>
-            <h1 className="font-display text-4xl md:text-6xl lg:text-7xl leading-[1.05] text-ivory mb-6">
+            <h1
+              className="dd-rise mt-6 font-display text-[2.65rem] leading-[1.04] text-ivory sm:text-5xl md:text-6xl lg:text-[4.6rem]"
+              style={{ animationDelay: '70ms' }}
+            >
               L'excellence automobile,
               <br />
               <span className="text-accent">au cœur de Dakar.</span>
             </h1>
-            <p className="text-ivory/70 text-base md:text-lg max-w-xl mb-10 leading-relaxed">
-              Une flotte sélectionnée, un service attentif, une réservation simple.
-              Conduisez l'exception, le temps d'un séjour ou d'un projet.
+            <p
+              className="dd-rise mt-6 max-w-xl text-base leading-relaxed text-ivory/70 md:text-lg"
+              style={{ animationDelay: '140ms' }}
+            >
+              Une flotte de véhicules premium sélectionnés à Dakar. Choisissez votre
+              véhicule, indiquez vos dates et réservez en quelques minutes.
             </p>
 
-            <div className="flex flex-col sm:flex-row gap-4">
+            <div
+              className="dd-rise mt-10 flex flex-col gap-3 sm:flex-row sm:items-center"
+              style={{ animationDelay: '210ms' }}
+            >
               <Link
                 to="/reservation"
-                className="inline-flex items-center justify-center gap-2 bg-accent hover:bg-accent-hover text-bg font-medium px-7 py-3.5 rounded-md transition-colors duration-200"
+                className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-lg bg-accent px-7 py-3.5 text-sm font-semibold tracking-wide text-bg transition-colors duration-200 hover:bg-accent-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
                 Réserver un véhicule
-                <ArrowRight size={18} />
+                <ArrowRight size={17} aria-hidden="true" />
               </Link>
               <button
                 type="button"
-                onClick={() => {
-                  const el = document.getElementById('fleet');
-                  if (el) {
-                    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-                    el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
-                  }
-                }}
-                className="inline-flex items-center justify-center gap-2 border border-ivory/30 hover:border-accent text-ivory hover:text-accent font-medium px-7 py-3.5 rounded-md transition-colors duration-200"
+                onClick={scrollToFleet}
+                className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-lg border border-ivory/25 px-7 py-3.5 text-sm font-medium tracking-wide text-ivory transition-colors duration-200 hover:border-accent hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
                 Découvrir la flotte
+                <ArrowDown size={16} aria-hidden="true" />
               </button>
             </div>
-          </motion.div>
+
+            <p
+              className="dd-rise mt-8 text-xs text-ivory/45"
+              style={{ animationDelay: '280ms' }}
+            >
+              Site de démonstration portfolio · paiement simulé.
+            </p>
+          </div>
         </div>
       </div>
 
-      {/* Scroll indicator */}
-      {!reduceMotion && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.2 }}
-          className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-ivory/50 text-xs tracking-widest uppercase"
-        >
-          <span>Défiler</span>
-          <div className="w-px h-8 bg-ivory/30 relative overflow-hidden">
-            <motion.div
-              animate={{ y: ['0%', '100%'] }}
-              transition={{ repeat: Infinity, duration: 1.6, ease: 'easeInOut' }}
-              className="absolute top-0 left-0 w-full h-1/2 bg-accent"
-            />
-          </div>
-        </motion.div>
-      )}
+      {/* Repère de défilement */}
+      <button
+        type="button"
+        onClick={scrollToFleet}
+        aria-label="Faire défiler vers la flotte"
+        className="absolute bottom-8 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-ivory/50 transition-colors hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent md:flex"
+      >
+        Défiler
+        <span className="h-10 w-px overflow-hidden bg-ivory/20" aria-hidden="true">
+          <span className="dd-scroll-line block h-1/2 w-full bg-accent" />
+        </span>
+      </button>
     </section>
   );
 };

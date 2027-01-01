@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import Hero from '../components/Hero';
+import InstallBanner from '../components/InstallBanner';
 import Fleet from '../components/Fleet';
 import Contact from '../components/Contact';
 import usePageMeta from '../hooks/usePageMeta';
@@ -75,7 +76,7 @@ const Home = () => {
   );
 
   useEffect(() => {
-    const timer = setTimeout(() => setShowConcierge(true), 1200);
+    const timer = setTimeout(() => setShowConcierge(true), 1800);
     return () => clearTimeout(timer);
   }, []);
 
@@ -94,6 +95,7 @@ const Home = () => {
   return (
     <>
       <Hero />
+      <InstallBanner />
       <Fleet />
       <DeferredMap />
       <Contact />

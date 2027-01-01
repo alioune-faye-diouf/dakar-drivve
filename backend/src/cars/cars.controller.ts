@@ -1,5 +1,5 @@
 import {
-  Controller, Get, Post, Body, Param, Put, Delete,
+  Controller, Get, Post, Body, Param, Put, Delete, Header,
   UseGuards, ParseIntPipe, HttpCode, HttpStatus,
 } from '@nestjs/common';
 import { NotFoundException } from '@nestjs/common';
@@ -19,6 +19,7 @@ export class CarsController {
   }
 
   @Get('available')
+  @Header('Cache-Control', 'public, max-age=60, stale-while-revalidate=300')
   findAvailable(): Promise<Car[]> {
     return this.carsService.findAvailable();
   }

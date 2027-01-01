@@ -12,16 +12,16 @@ const Booking = () => {
   );
 
   return (
-    <div className="min-h-screen bg-bg pb-20 pt-28">
+    <div className="min-h-screen bg-bg pb-20 pt-32">
       <Container size="md">
         <SectionHeading
           eyebrow="Réservation"
-          title="Réservez votre véhicule de luxe"
+          title="Réservez votre véhicule"
           description="Choisissez votre véhicule, renseignez vos informations et vos dates. La disponibilité et le montant final sont vérifiés par le serveur."
           align="center"
           className="mx-auto mb-8 sm:mb-10"
         />
-        <p className="mx-auto mb-8 max-w-2xl text-center text-xs text-text-secondary">
+        <p className="mx-auto mb-8 max-w-2xl text-center text-xs text-text-muted">
           Site de démonstration portfolio : la flotte, les tarifs et les coordonnées sont fictifs.
         </p>
         <BookingForm preselectedCarId={carId} />

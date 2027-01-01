@@ -60,6 +60,9 @@ Thumbs.db
 !/backend/public/uploads/cars/web/mercedes-s-class.webp
 !/backend/public/uploads/cars/web/range-rover-velar.webp
 !/backend/public/uploads/cars/web/toyota-landcruiser-300.webp
+# Variantes responsives 480w / 960w (dérivées des WebP 1600w versionnés)
+!/backend/public/uploads/cars/web/*-480.webp
+!/backend/public/uploads/cars/web/*-960.webp
 
 # Originaux non utilisés par le site (conservés uniquement en local)
 /frontend/public/images/hero.jpg

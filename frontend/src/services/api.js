@@ -10,10 +10,68 @@ const api = axios.create({
 
 // ==================== VÉHICULES ====================
 
-// Public
-export const fetchCars = async () => {
-  const response = await api.get('/cars/available');
-  return response.data;
+// Cache de la flotte : mémoire + localStorage (données publiques uniquement).
+const FLEET_CACHE_KEY = 'dd:fleet:v1';
+const FLEET_CACHE_MAX_AGE = 10 * 60 * 1000; // 10 minutes
+let fleetMemoryCache = null;
+let fleetInFlight = null;
+
+function persistFleet(data) {
+  const entry = { data, timestamp: Date.now() };
+  fleetMemoryCache = entry;
+  try {
+    localStorage.setItem(FLEET_CACHE_KEY, JSON.stringify(entry));
+  } catch {
+    // stockage indisponible (navigation privée, quota) : cache mémoire seulement
+  }
+  return entry;
+}
+
+/** Dernière flotte connue (mémoire ou localStorage), ou null. */
+export function getCachedFleet() {
+  if (fleetMemoryCache) return fleetMemoryCache;
+  try {
+    const raw = localStorage.getItem(FLEET_CACHE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed || !Array.isArray(parsed.data)) return null;
+    if (Date.now() - (parsed.timestamp || 0) > FLEET_CACHE_MAX_AGE) return null;
+    fleetMemoryCache = parsed;
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+
+// Public — un seul appel réseau en vol, résultat mis en cache.
+export const fetchCars = ({ force = false } = {}) => {
+  if (fleetInFlight) return fleetInFlight;
+  if (force) {
+    fleetMemoryCache = null;
+    try {
+      localStorage.removeItem(FLEET_CACHE_KEY);
+    } catch {
+      // ignore
+    }
+  }
+  const request = api
+    .get('/cars/available')
+    .then((response) => {
+      persistFleet(response.data);
+      return response.data;
+    })
+    .finally(() => {
+      fleetInFlight = null;
+    });
+
+  fleetInFlight = request;
+  return request;
+};
+
+/** Démarre le chargement de la flotte dès le lancement de l'application. */
+export const prefetchFleet = () => {
+  if (getCachedFleet()) return Promise.resolve();
+  return fetchCars().catch(() => null);
 };
 
 export const fetchCar = async (id) => {

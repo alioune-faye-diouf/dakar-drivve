@@ -1,12 +1,12 @@
-import React from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import React, { useEffect, useRef, useState } from 'react';
 
+// Révélation au scroll sans dépendance externe (IntersectionObserver + transition CSS).
 const offsets = {
-  up: { y: 24 },
-  down: { y: -24 },
-  left: { x: 24 },
-  right: { x: -24 },
-  none: {},
+  up: 'translateY(20px)',
+  down: 'translateY(-20px)',
+  left: 'translateX(20px)',
+  right: 'translateX(-20px)',
+  none: 'none',
 };
 
 export const ScrollReveal = ({
@@ -17,25 +17,51 @@ export const ScrollReveal = ({
   once = true,
   className = '',
   as: Tag = 'div',
+  style,
   ...props
 }) => {
-  const reduce = useReducedMotion();
-  const initial = reduce ? { opacity: 1 } : { opacity: 0, ...offsets[direction] };
-  const animate = { opacity: 1, x: 0, y: 0 };
+  const ref = useRef(null);
+  const [visible, setVisible] = useState(false);
 
-  const MotionTag = motion[Tag] || motion.div;
+  useEffect(() => {
+    const element = ref.current;
+    if (!element) return undefined;
+
+    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || typeof IntersectionObserver === 'undefined') {
+      setVisible(true);
+      return undefined;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setVisible(true);
+          if (once) observer.disconnect();
+        } else if (!once) {
+          setVisible(false);
+        }
+      },
+      { threshold: 0.2 },
+    );
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [once]);
 
   return (
-    <MotionTag
+    <Tag
+      ref={ref}
       className={className}
-      initial={initial}
-      whileInView={animate}
-      viewport={{ once, amount: 0.2 }}
-      transition={{ duration: reduce ? 0 : duration, delay: reduce ? 0 : delay, ease: [0.2, 0, 0, 1] }}
+      style={{
+        opacity: visible ? 1 : 0,
+        transform: visible ? 'none' : offsets[direction] || offsets.up,
+        transition: `opacity ${duration}s cubic-bezier(0.2, 0, 0, 1) ${delay}s, transform ${duration}s cubic-bezier(0.2, 0, 0, 1) ${delay}s`,
+        ...style,
+      }}
       {...props}
     >
       {children}
-    </MotionTag>
+    </Tag>
   );
 };
 

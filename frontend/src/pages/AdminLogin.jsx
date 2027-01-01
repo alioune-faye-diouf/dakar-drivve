@@ -4,7 +4,8 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { loginAdmin, isTokenValid } from '../services/adminApi';
-import { Shield, Lock, Mail, ArrowRight } from 'lucide-react';
+import { ArrowRight, Lock } from 'lucide-react';
+import BrandLogo from '../components/BrandLogo';
 import { Input } from '../components/ui/Input';
 import { Button } from '../components/ui/Button';
 import toast from 'react-hot-toast';
@@ -45,23 +46,25 @@ const AdminLogin = () => {
   };
 
   return (
-    <div className="min-h-screen bg-bg text-text flex items-center justify-center px-4 py-12">
+    <div className="flex min-h-screen items-center justify-center bg-bg px-4 py-12 text-text">
       <div className="w-full max-w-md">
-        <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-12 h-12 rounded-md bg-accent/15 text-accent border border-accent/30 mb-4">
-            <Shield size={22} aria-hidden="true" />
+        <div className="mb-8 flex flex-col items-center text-center">
+          <BrandLogo size={38} />
+          <div className="mt-7 inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-bg-elevated px-3 py-1.5 text-[11px] uppercase tracking-[0.18em] text-text-secondary">
+            <Lock size={12} className="text-accent" aria-hidden="true" />
+            Espace administration
           </div>
-          <h1 className="font-display text-2xl text-text">
-            Espace <span className="text-accent">Administration</span>
+          <h1 className="mt-4 font-display text-2xl text-ivory md:text-3xl">
+            Connexion <span className="text-accent">administrateur</span>
           </h1>
-          <p className="text-text-muted text-xs  mt-2">
-            Dakar Drive • Accès restreint
+          <p className="mt-2 text-xs text-text-muted">
+            Accès restreint — DAKAR DRIVE
           </p>
         </div>
 
         <form
           onSubmit={handleSubmit(onSubmit)}
-          className="bg-surface border border-border rounded-lg p-6 md:p-8 space-y-5"
+          className="space-y-5 rounded-2xl border border-white/[0.07] bg-bg-elevated p-6 shadow-lg md:p-8"
           noValidate
         >
           <Input
@@ -81,13 +84,13 @@ const AdminLogin = () => {
             {...register('password')}
           />
 
-          <Button type="submit" variant="primary" size="md" loading={loading} className="w-full">
+          <Button type="submit" variant="primary" size="md" loading={loading} className="w-full rounded-lg">
             {!loading && <ArrowRight size={16} aria-hidden="true" />}
             {loading ? 'Vérification...' : 'Se connecter'}
           </Button>
         </form>
 
-        <p className="text-center text-xs text-text-muted mt-6">
+        <p className="mt-6 text-center text-xs text-text-muted">
           La protection de l'interface ne remplace pas les contrôles d'accès côté serveur.
         </p>
       </div>

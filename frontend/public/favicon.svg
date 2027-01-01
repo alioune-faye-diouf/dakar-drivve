@@ -1,10 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="DAKAR DRIVE">
   <rect width="64" height="64" rx="14" fill="#0B0B0C"/>
-  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="13.25" fill="none" stroke="#C9A24B" stroke-opacity="0.45" stroke-width="1.5"/>
-  <path fill="#C9A24B" d="M8.5 38.8c0-2.4 1.7-4 4.1-4.4l6.6-1c2.2-4.2 5.2-7.5 9.2-9.4 1.5-.7 3.1-1 4.8-1h6.6c2.3 0 4.3.9 6 2.5l4.6 4.3 4.5.8c2.8.5 4.6 2.3 4.6 4.9v2.7c0 1.5-1.2 2.7-2.7 2.7h-3.2a6.4 6.4 0 0 0-12.8 0H25.6a6.4 6.4 0 0 0-12.8 0h-1.6c-1.5 0-2.7-1.2-2.7-2.7z"/>
-  <path fill="#0B0B0C" d="M26.2 29l5.4-4.3h5.7V29zm14.1-4.2h2.7l5 4.2h-7.7z"/>
-  <circle cx="19.2" cy="40.9" r="5.5" fill="#0B0B0C" stroke="#C9A24B" stroke-width="2.1"/>
-  <circle cx="19.2" cy="40.9" r="1.7" fill="#C9A24B"/>
-  <circle cx="47.2" cy="40.9" r="5.5" fill="#0B0B0C" stroke="#C9A24B" stroke-width="2.1"/>
-  <circle cx="47.2" cy="40.9" r="1.7" fill="#C9A24B"/>
+  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="13.25" fill="none" stroke="#C9A24B" stroke-opacity="0.4" stroke-width="1.5"/>
+  <g transform="translate(12.8 12.8) scale(0.6)">
+    <path d="M24 14 H32 C43.5 14 52 21.6 52 32 C52 42.4 43.5 50 32 50 H17 Z" fill="none" stroke="#C9A24B" stroke-width="5.2" stroke-linejoin="round"/>
+    <path d="M30.5 24 H33 C38 24 41.5 27.2 41.5 32 C41.5 36.8 38 40 33 40 H27.4 Z" fill="none" stroke="#C9A24B" stroke-width="4" stroke-linejoin="round"/>
+  </g>
 </svg>

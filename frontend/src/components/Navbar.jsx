@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Menu, X, ArrowRight } from 'lucide-react';
-import CarMark from './CarMark';
+import BrandLogo from './BrandLogo';
 
 const prefersReducedMotion = () =>
   typeof window !== 'undefined' &&
@@ -17,7 +17,7 @@ const Navbar = () => {
   const menuRef = useRef(null);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 40);
+    const handleScroll = () => setScrolled(window.scrollY > 24);
     handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
@@ -83,7 +83,6 @@ const Navbar = () => {
   const handleSectionLink = (section) => (e) => {
     blurMenuFocus();
     setMobileOpen(false);
-    // Rétablit immédiatement le scroll si le menu mobile était ouvert.
     document.body.style.overflow = '';
     if (location.pathname !== '/') return; // laisse Link naviguer vers /#section
     e.preventDefault();
@@ -108,21 +107,21 @@ const Navbar = () => {
   const isContact = location.pathname === '/' && location.hash === '#contact';
 
   const linkClass = (active) =>
-    `relative text-sm tracking-wide transition-colors duration-200 ${
-      active ? 'text-accent' : 'text-ivory/80 hover:text-ivory'
-    } after:absolute after:left-0 after:-bottom-1 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-accent after:transition-transform after:duration-300 hover:after:scale-x-100 ${
-      active ? 'after:scale-x-100' : ''
+    `relative py-1 text-sm tracking-wide transition-colors duration-200 ${
+      active ? 'text-ivory' : 'text-ivory/65 hover:text-ivory'
+    } after:absolute after:left-0 after:-bottom-0.5 after:h-px after:w-full after:origin-left after:bg-accent after:transition-transform after:duration-300 ${
+      active ? 'after:scale-x-100' : 'after:scale-x-0 hover:after:scale-x-100'
     }`;
 
   const mobileLinkClass =
-    'flex min-h-[48px] items-center border-b border-border/40 py-3 text-left text-base text-ivory/80 transition-colors last:border-0 hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent';
+    'flex min-h-[52px] items-center justify-between border-b border-white/[0.06] py-3 text-left text-base text-ivory/80 transition-colors last:border-0 hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent';
 
   return (
     <nav
       aria-label="Navigation principale"
-      className={`fixed left-0 right-0 top-0 z-50 transition-all duration-300 ${
+      className={`fixed left-0 right-0 top-0 z-50 transition-colors duration-300 ${
         scrolled || mobileOpen
-          ? 'border-b border-border/60 bg-bg/85 py-3 backdrop-blur-xl'
+          ? 'border-b border-white/[0.07] bg-bg/90 py-3 backdrop-blur-xl'
           : 'bg-transparent py-5'
       }`}
     >
@@ -130,27 +129,22 @@ const Navbar = () => {
         <Link
           to="/"
           onClick={closeMenu}
-          className="flex items-center gap-2 rounded-sm text-xl tracking-wider focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+          className="inline-flex items-center rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
           aria-label="DAKAR DRIVE — Retour à l'accueil"
         >
-          <CarMark className="shrink-0 text-accent" size={30} />
-          <span className="font-light text-ivory">DAKAR</span>
-          <span className="font-medium text-accent">DRIVE</span>
+          <BrandLogo size={30} />
         </Link>
 
         {/* Desktop */}
-        <div className="hidden items-center gap-8 md:flex">
-          <Link
-            to="/"
-            className={linkClass(isHome)}
-            aria-current={isHome ? 'page' : undefined}
-          >
+        <div className="hidden items-center gap-9 md:flex">
+          <Link to="/" className={linkClass(isHome)} aria-current={isHome ? 'page' : undefined}>
             Accueil
           </Link>
           <Link
             to="/#fleet"
             onClick={handleSectionLink('fleet')}
             className={linkClass(isFleet)}
+            aria-current={isFleet ? 'page' : undefined}
           >
             Flotte
           </Link>
@@ -165,15 +159,16 @@ const Navbar = () => {
             to="/#contact"
             onClick={handleSectionLink('contact')}
             className={linkClass(isContact)}
+            aria-current={isContact ? 'page' : undefined}
           >
             Contact
           </Link>
           <Link
             to="/reservation"
-            className="inline-flex items-center gap-2 rounded-md bg-accent px-5 py-2.5 text-sm font-medium text-bg transition-colors duration-200 hover:bg-accent-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="inline-flex min-h-[42px] items-center gap-2 rounded-lg bg-accent px-5 text-sm font-semibold text-bg transition-colors duration-200 hover:bg-accent-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             Réserver
-            <ArrowRight size={16} aria-hidden="true" />
+            <ArrowRight size={15} aria-hidden="true" />
           </Link>
         </div>
 
@@ -181,8 +176,8 @@ const Navbar = () => {
         <button
           ref={toggleRef}
           type="button"
-          className="p-2 -mr-2 text-ivory md:hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-          onClick={() => setMobileOpen((o) => !o)}
+          className="-mr-2 inline-flex h-11 w-11 items-center justify-center rounded-lg text-ivory transition-colors hover:bg-white/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent md:hidden"
+          onClick={() => setMobileOpen((open) => !open)}
           aria-label={mobileOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
           aria-expanded={mobileOpen}
           aria-controls="mobile-navigation"
@@ -196,13 +191,13 @@ const Navbar = () => {
         ref={menuRef}
         id="mobile-navigation"
         aria-hidden={!mobileOpen}
-        className={`absolute inset-x-0 top-full overflow-hidden border-t border-border/60 bg-bg shadow-lg transition-all duration-300 md:hidden ${
+        className={`absolute inset-x-0 top-full overflow-hidden border-t border-white/[0.07] bg-bg shadow-2xl transition-all duration-300 md:hidden ${
           mobileOpen
-            ? 'visible max-h-[calc(100vh-4rem)] overflow-y-auto opacity-100'
+            ? 'visible max-h-[calc(100vh-4.5rem)] overflow-y-auto opacity-100'
             : 'invisible pointer-events-none max-h-0 opacity-0'
         }`}
       >
-        <div className="flex flex-col gap-1 px-6 py-4 text-base">
+        <div className="flex flex-col px-6 py-4 text-base">
           <Link
             to="/"
             onClick={closeMenu}
@@ -211,6 +206,7 @@ const Navbar = () => {
             aria-current={isHome ? 'page' : undefined}
           >
             Accueil
+            <ArrowRight size={15} aria-hidden="true" className="text-accent/60" />
           </Link>
           <Link
             to="/#fleet"
@@ -219,6 +215,7 @@ const Navbar = () => {
             className={mobileLinkClass}
           >
             Flotte
+            <ArrowRight size={15} aria-hidden="true" className="text-accent/60" />
           </Link>
           <Link
             to="/reservation"
@@ -228,6 +225,7 @@ const Navbar = () => {
             aria-current={isReservation ? 'page' : undefined}
           >
             Réservation
+            <ArrowRight size={15} aria-hidden="true" className="text-accent/60" />
           </Link>
           <Link
             to="/#contact"
@@ -236,12 +234,13 @@ const Navbar = () => {
             className={mobileLinkClass}
           >
             Contact
+            <ArrowRight size={15} aria-hidden="true" className="text-accent/60" />
           </Link>
           <Link
             to="/reservation"
             onClick={closeMenu}
             tabIndex={mobileOpen ? 0 : -1}
-            className="mt-4 inline-flex min-h-[48px] items-center justify-center gap-2 rounded-md bg-accent px-5 py-3 font-medium text-bg transition-colors hover:bg-accent-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="mt-4 inline-flex min-h-[52px] items-center justify-center gap-2 rounded-lg bg-accent px-5 py-3 font-semibold text-bg transition-colors hover:bg-accent-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             Réserver un véhicule
             <ArrowRight size={16} aria-hidden="true" />

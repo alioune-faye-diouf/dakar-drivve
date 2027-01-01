@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 322 72" role="img" aria-label="DAKAR DRIVE">
+  <title>DAKAR DRIVE — logo monochrome clair</title>
+  <g transform="translate(4 6)">
+    <path d="M24 14 H32 C43.5 14 52 21.6 52 32 C52 42.4 43.5 50 32 50 H17 Z" fill="none" stroke="#F5F3EF" stroke-width="4.5" stroke-linejoin="round"/>
+    <path d="M30.5 24 H33 C38 24 41.5 27.2 41.5 32 C41.5 36.8 38 40 33 40 H27.4 Z" fill="none" stroke="#F5F3EF" stroke-width="3.5" stroke-linejoin="round"/>
+  </g>
+  <text x="74" y="46" fill="#F5F3EF" font-family="Georgia, 'Times New Roman', serif" font-size="30" letter-spacing="5">DAKAR</text>
+  <text x="202" y="46" fill="#F5F3EF" font-family="Georgia, 'Times New Roman', serif" font-size="30" letter-spacing="5">DRIVE</text>
+</svg>

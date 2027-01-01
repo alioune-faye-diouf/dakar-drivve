@@ -15,10 +15,10 @@ export const Input = React.forwardRef(function Input(
       <input
         ref={ref}
         id={inputId}
-        className={`w-full bg-surface border rounded-md px-4 py-3 text-text placeholder:text-text-muted
+        className={`w-full rounded-lg border bg-bg px-4 py-3 text-text placeholder:text-text-muted
           focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent
           disabled:opacity-50 disabled:pointer-events-none
-          ${error ? 'border-error' : 'border-border'} ${className}`}
+          ${error ? 'border-error' : 'border-white/[0.09]'} ${className}`}
         aria-invalid={!!error}
         {...props}
       />
@@ -42,10 +42,10 @@ export const Textarea = React.forwardRef(function Textarea(
       <textarea
         ref={ref}
         id={inputId}
-        className={`w-full bg-surface border rounded-md px-4 py-3 text-text placeholder:text-text-muted
+        className={`w-full rounded-lg border bg-bg px-4 py-3 text-text placeholder:text-text-muted
           focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent
           disabled:opacity-50
-          ${error ? 'border-error' : 'border-border'} ${className}`}
+          ${error ? 'border-error' : 'border-white/[0.09]'} ${className}`}
         aria-invalid={!!error}
         {...props}
       />
